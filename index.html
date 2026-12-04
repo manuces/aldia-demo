@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlDía panel contable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ece8);--mute:light-dark(#66605c,#a99f99);--line:light-dark(#e4e0dc,#2e2522);--soft:light-dark(#f6f3f0,#1c1512);--red:light-dark(#e8410f,#ff6a3d);--redsoft:light-dark(#fff0ea,#3a1a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{border-bottom:3px solid var(--ink)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between}
+.brand{font:800 26px/1 "Sofia Sans Condensed",sans-serif;letter-spacing:-.01em}
+.brand b{color:var(--red)}
+.who{color:var(--mute);font-size:14px}
+h1{font:800 clamp(32px,4.4vw,50px)/1.05 "Sofia Sans Condensed",sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font:800 26px/1.1 "Sofia Sans Condensed",sans-serif;margin:0 0 12px}
+.lede{color:var(--mute);margin:0;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:0;margin:20px 0 0;border-top:1px solid var(--line)}
+.figs div{padding:10px 14px 4px 0}
+.figs strong{display:block;font:800 clamp(30px,3.6vw,42px)/1 "Sofia Sans Condensed",sans-serif}
+.figs span{font-size:14px;color:var(--mute)}
+.figs .hot strong{color:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--ink);font:600 14px "Instrument Sans";padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input[type=search]{font:16px "Instrument Sans";padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,240px)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:8px 8px 8px 0;border-bottom:1px solid var(--ink)}
+td{padding:12px 8px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+td .nm{font-weight:600}
+td .rg{font-size:13px;color:var(--mute)}
+.meter{display:flex;gap:3px;margin-bottom:4px}
+.meter i{flex:1;height:10px;border-radius:2px;background:var(--line)}
+.meter i.ok{background:var(--ink)}
+.cnt{font-size:13px;white-space:nowrap;color:var(--mute)}
+.cnt.miss{color:var(--red);font-weight:600}
+.btn{font:600 14px "Instrument Sans";min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(.95)}
+.btn:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.done{font-size:14px;color:var(--mute);white-space:nowrap}
+.last{font-size:13px;color:var(--mute)}
+.empty{padding:24px 0;color:var(--mute)}
+.dl{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.dl li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dl .d{font:800 40px/0.9 "Sofia Sans Condensed",sans-serif;text-align:right}
+.dl .d small{display:block;font:600 12px "Instrument Sans";color:var(--mute);margin-top:4px}
+.dl .t{font-weight:600}
+.dl .s{font-size:14px;color:var(--mute)}
+.dl .soon .d{color:var(--red)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--redsoft);color:var(--red);margin-left:6px;white-space:nowrap}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
+.src a{color:inherit}
+.portal{background:var(--soft);border-top:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.steps{margin:14px 0 0;padding-left:1.2em}
+.steps li{margin-bottom:8px}
+label.f{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+select{font:16px "Instrument Sans";min-height:44px;padding:0 10px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.phone{width:100%;max-width:340px;margin:0 auto;border:10px solid #111;border-radius:38px;background:#fff;color:#111;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.ph-status{display:flex;justify-content:space-between;font:600 12px "Instrument Sans";padding:8px 18px 4px}
+.ph-head{padding:10px 18px 14px;border-bottom:1px solid #eee}
+.ph-head .k{font:800 20px/1 "Sofia Sans Condensed",sans-serif}
+.ph-head .k b{color:#e8410f}
+.ph-head p{margin:6px 0 0;font-size:14px;color:#555}
+.ph-body{padding:6px 14px 16px;min-height:330px}
+.doc{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #eee}
+.doc .ck{width:26px;height:26px;border-radius:50%;border:2px solid #e8410f;flex:none;display:grid;place-items:center;font-size:14px;color:#fff}
+.doc.ok .ck{background:#111;border-color:#111}
+.doc .x{flex:1;font-size:14px;line-height:1.3}
+.doc .x small{display:block;color:#777;font-size:12px}
+.up{position:relative;overflow:hidden;font:600 13px "Instrument Sans";background:#e8410f;color:#fff;border-radius:8px;padding:0 12px;min-height:40px;display:inline-flex;align-items:center;cursor:pointer}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ph-ok{margin-top:14px;padding:12px;border-radius:10px;background:#f1f1f1;font-size:14px}
+dialog{border:0;border-radius:14px;padding:0;width:min(520px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:20px}
+.wa{background:#e7f3df;color:#111;border-radius:12px;padding:12px}
+textarea{width:100%;min-height:170px;font:16px/1.45 "Instrument Sans";border:1px solid #cfd8c6;border-radius:8px;padding:10px;background:#fff;color:#111;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
+.note{font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+footer{border-top:3px solid var(--ink)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:0}.stack td.c1{grid-column:1/-1}.stack td.c2{grid-column:1}.stack td.c3{grid-column:2;grid-row:2 / span 2;align-self:center}.stack td.c4{grid-column:1}}
+</style>
+</head>
+<body>
+<header class="top band" style="padding-block:14px">
+  <div class="wrap">
+    <div class="brand">Al<b>Día</b></div>
+    <div class="who">Estudio Contable Demo · diciembre 2026</div>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <h1 id="headline">Diciembre: faltan papeles de varios clientes</h1>
+    <p class="lede">Cada mes, en un solo lugar: qué papeles faltan, a quién pedírselos y qué vence. El cliente sube todo desde el celular, sin instalar nada.</p>
+    <div class="figs" id="figs"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap grid">
+    <div>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Filtro">
+          <button id="f-all" aria-pressed="false">Todos</button>
+          <button id="f-miss" aria-pressed="true">Les falta algo</button>
+          <button id="f-ok" aria-pressed="false">Completos</button>
+        </div>
+        <input type="search" id="q" placeholder="Buscar cliente" aria-label="Buscar cliente">
+      </div>
+      <table class="stack">
+        <thead><tr><th>Cliente</th><th>Papeles de noviembre</th><th></th><th>Último aviso</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>Ningún cliente coincide con el filtro.</div>
+      <p class="note" style="margin-top:12px">Clientes y documentos de ejemplo. <button class="btn" id="reset" style="min-height:36px;margin-left:6px">Reiniciar demo</button></p>
+    </div>
+
+    <aside>
+      <h2>Vencimientos DGI de diciembre</h2>
+      <ul class="dl" id="dl"></ul>
+      <p class="src">Fechas según el calendario DGI 2026 (<a href="https://www.impo.com.uy/bases/resoluciones-dgi/2284-2025">Res. 2284/025</a>). En el producto se cargan también los de BPS y se cruzan con cada cliente.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="band portal">
+  <div class="wrap pgrid">
+    <div>
+      <h2>Así lo ve tu cliente</h2>
+      <p class="lede">Le llega un WhatsApp con un enlace. Abre la lista de lo que le falta, saca foto o adjunta el PDF, y listo. El panel de arriba se actualiza solo.</p>
+      <ol class="steps">
+        <li>El estudio define qué papeles pide a cada cliente, una sola vez.</li>
+        <li>AlDía avisa el día 1 y vuelve a insistir a los que no subieron nada.</li>
+        <li>El contador ve el semáforo y solo llama a quien realmente hace falta.</li>
+      </ol>
+      <label class="f" for="pick">Probar como cliente</label>
+      <select id="pick"></select>
+    </div>
+    <div class="phone" aria-label="Vista del cliente en el celular">
+      <div class="ph-status"><span>9:41</span><span>●●● 4G</span></div>
+      <div class="ph-head">
+        <div class="k">Al<b>Día</b></div>
+        <p id="ph-hi"></p>
+      </div>
+      <div class="ph-body" id="ph-body"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center">
+    <div><strong>Precio fundador, primeros 5 estudios:</strong> US$ 29 por mes fijo, configuración incluida. Si en 30 días no te ahorra tiempo, te devolvemos el dinero.</div>
+    <div class="note">Prototipo de demostración. Ningún dato se envía a ningún lado.</div>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <form class="dlg" id="dlgform">
+    <h2 id="dlg-t">Pedir papeles</h2>
+    <div class="wa"><label for="msg" class="note" style="color:#333">Mensaje de WhatsApp (editable)</label><textarea id="msg"></textarea></div>
+    <div class="row">
+      <button type="button" class="btn" id="copy">Copiar texto</button>
+      <button type="button" class="btn" id="cancel">Cancelar</button>
+      <button type="submit" class="btn red">Marcar como enviado</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const DEADLINES=[
+  {day:11,wd:"vie",t:"IMESI",s:"Período noviembre 2026",who:["iva"]},
+  {day:14,wd:"lun",t:"ANCAP",s:"Período octubre 2026",who:[]},
+  {day:21,wd:"lun",t:"IVA mínimo (literal E)",s:"Período noviembre 2026",who:["lite"]},
+  {day:22,wd:"mar",t:"Impuesto al Patrimonio",s:"Tercer anticipo 2026",who:["sas"]},
+  {day:30,wd:"mié",t:"IRPF / IASS",s:"5ª cuota del saldo 2025",who:["prof"]}
+];
+const SEED=[
+  {id:1,n:"Panadería La Espiga",r:"Literal E",tags:["lite"],tel:"Marta",docs:[["Facturas de compras",1],["Resumen de ventas (e-tickets)",0],["Recibos de sueldo firmados",0]],last:"1 dic"},
+  {id:2,n:"Ferretería Don Julio SRL",r:"IVA general",tags:["iva","sas"],tel:"Julio",docs:[["Facturas de compras",1],["Facturas de ventas",1],["Extracto bancario",1],["Planilla de stock",0]],last:"1 dic"},
+  {id:3,n:"Dra. Silvia Méndez",r:"Profesional, IRPF",tags:["prof"],tel:"Silvia",docs:[["Facturas emitidas",0],["Gastos deducibles",0]],last:"1 dic"},
+  {id:4,n:"Transporte Rocha SAS",r:"IVA general",tags:["iva","sas"],tel:"Andrés",docs:[["Facturas de compras",1],["Facturas de ventas",1],["Gasoil y peajes",1],["Recibos de sueldo",1]],last:"2 dic"},
+  {id:5,n:"Kiosco El Pibe",r:"Monotributo",tags:[],tel:"Rubén",docs:[["Comprobantes de compras",1],["Total vendido en el mes",0]],last:"—"},
+  {id:6,n:"Inmobiliaria Costa Azul SAS",r:"IVA general",tags:["iva","sas"],tel:"Lucía",docs:[["Facturas de compras",1],["Facturas de ventas",1],["Contratos firmados",0],["Recibos de alquiler",0],["Extracto bancario",0]],last:"1 dic"},
+  {id:7,n:"Taller Mecánico Sosa",r:"Literal E",tags:["lite"],tel:"Néstor",docs:[["Facturas de compras",1],["Resumen de ventas",1]],last:"1 dic"},
+  {id:8,n:"Café del Puerto SAS",r:"IVA general",tags:["iva","sas"],tel:"Valentina",docs:[["Facturas de compras",1],["Cierre de caja",0],["Recibos de sueldo",1],["Extracto bancario",0]],last:"1 dic"}
+];
+const clone=o=>JSON.parse(JSON.stringify(o));
+let st={clients:clone(SEED),filter:"miss",q:"",pick:1};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const got=c=>c.docs.filter(d=>d[1]).length;
+const miss=c=>c.docs.length-got(c);
+const TODAY=4;
+
+function figs(){
+  const cs=st.clients, m=cs.filter(c=>miss(c)>0).length, docsM=cs.reduce((a,c)=>a+miss(c),0);
+  const next=DEADLINES.find(d=>d.day>=TODAY);
+  $("headline").textContent=m?`Diciembre: faltan papeles de ${m} ${m===1?"cliente":"clientes"}`:"Diciembre: todos los clientes al día";
+  $("figs").innerHTML=[
+    [m,"clientes con faltantes",m>0],
+    [docsM,"documentos pendientes",docsM>0],
+    [cs.length-m,"clientes completos",false],
+    [next?next.day-TODAY:0,next?`días al próximo vencimiento (${esc(next.t)})`:"sin vencimientos",false]
+  ].map(([v,l,h])=>`<div class="${h?"hot":""}"><strong>${v}</strong><span>${l}</span></div>`).join("");
+}
+function rows(){
+  const q=st.q.trim().toLowerCase();
+  const list=st.clients.filter(c=>(st.filter==="all"||(st.filter==="miss"?miss(c)>0:miss(c)===0))&&(!q||c.n.toLowerCase().includes(q)))
+    .sort((a,b)=>miss(b)-miss(a));
+  $("rows").innerHTML=list.map(c=>{
+    const k=miss(c);
+    return `<tr><td class="c1"><div class="nm">${esc(c.n)}</div><div class="rg">${esc(c.r)}</div></td>
+    <td class="c2"><div class="meter">${c.docs.map(d=>`<i class="${d[1]?"ok":""}"></i>`).join("")}</div>
+    <span class="cnt ${k?"miss":""}">${k?`Faltan ${k} de ${c.docs.length}`:`${c.docs.length} de ${c.docs.length} recibidos`}</span></td>
+    <td class="c3">${k?`<button class="btn red" data-ask="${c.id}">Pedir por WhatsApp</button>`:`<span class="done">✓ Completo</span>`}</td>
+    <td class="c4 last">${esc(c.last)}</td></tr>`;
+  }).join("");
+  $("empty").hidden=list.length>0;
+  ["all","miss","ok"].forEach(f=>$("f-"+f).setAttribute("aria-pressed",String(st.filter===f)));
+}
+function deadlines(){
+  $("dl").innerHTML=DEADLINES.map(d=>{
+    const affected=st.clients.filter(c=>d.who.some(w=>c.tags.includes(w)));
+    const pend=affected.filter(c=>miss(c)>0).length;
+    const soon=d.day>=TODAY&&d.day-TODAY<=7;
+    return `<li class="${soon?"soon":""}"><div class="d">${d.day}<small>${d.wd}</small></div><div><div class="t">${esc(d.t)}${pend?`<span class="tag">${pend} sin papeles</span>`:""}</div>
+    <div class="s">${esc(d.s)} · ${affected.length?`${affected.length} ${affected.length===1?"cliente":"clientes"}`:"ningún cliente"}</div></div></li>`;
+  }).join("");
+}
+function phone(){
+  const c=st.clients.find(x=>x.id===st.pick)||st.clients[0];
+  $("pick").innerHTML=st.clients.map(x=>`<option value="${x.id}" ${x.id===c.id?"selected":""}>${esc(x.n)}</option>`).join("");
+  $("ph-hi").textContent=`Hola ${c.tel}, estos son los papeles de noviembre que pide tu contador.`;
+  const k=miss(c);
+  $("ph-body").innerHTML=c.docs.map((d,i)=>`<div class="doc ${d[1]?"ok":""}"><span class="ck">${d[1]?"✓":""}</span>
+    <div class="x">${esc(d[0])}<small>${d[1]?"Recibido":"Pendiente"}</small></div>
+    ${d[1]?"":`<label class="up">Subir<input type="file" accept="image/*,application/pdf" data-up="${i}" aria-label="Subir ${esc(d[0])}"></label>`}</div>`).join("")
+    +`<div class="ph-ok">${k?`Te ${k===1?"falta 1 documento":`faltan ${k} documentos`}. Podés sacarles una foto.`:"¡Listo! Tu contador ya tiene todo. Gracias."}</div>`;
+}
+function render(){figs();rows();deadlines();phone()}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2200)}
+
+let asking=null;
+$("rows").addEventListener("click",e=>{
+  const b=e.target.closest("[data-ask]"); if(!b) return;
+  const c=st.clients.find(x=>x.id===Number(b.dataset.ask)); asking=c;
+  const falt=c.docs.filter(d=>!d[1]).map(d=>"• "+d[0]).join("\n");
+  $("dlg-t").textContent="Pedir papeles a "+c.n;
+  $("msg").value=`Hola ${c.tel}, ¿cómo andás? Para cerrar noviembre nos falta:\n${falt}\n\nPodés subirlo acá, una foto alcanza: aldia.uy/s/${c.id}x7\n\nGracias, Estudio Contable Demo`;
+  $("dlg").showModal();
+});
+$("dlgform").addEventListener("submit",e=>{e.preventDefault();if(asking){asking.last="hoy";render();toast("Aviso registrado para "+asking.n)}$("dlg").close()});
+$("cancel").addEventListener("click",()=>$("dlg").close());
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("msg").value);toast("Texto copiado")}catch(_){$("msg").select();toast("Seleccioná y copiá el texto")}});
+["all","miss","ok"].forEach(f=>$("f-"+f).addEventListener("click",()=>{st.filter=f;rows()}));
+$("q").addEventListener("input",e=>{st.q=e.target.value;rows()});
+$("pick").addEventListener("change",e=>{st.pick=Number(e.target.value);phone()});
+$("ph-body").addEventListener("change",e=>{
+  const i=e.target.dataset.up; if(i===undefined||!e.target.files.length) return;
+  const c=st.clients.find(x=>x.id===st.pick); c.docs[Number(i)][1]=1;
+  render(); toast(`${c.n}: recibido "${c.docs[Number(i)][0]}"`);
+});
+$("reset").addEventListener("click",()=>{st={clients:clone(SEED),filter:"miss",q:"",pick:1};$("q").value="";render();toast("Demo reiniciada")});
+render();
+}
+</script>
+</body>
+</html>
