@@ -11,14 +11,18 @@
 <meta property="og:url" content="https://manuces.github.io/aldia-demo/">
 <meta property="og:locale" content="es_UY">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8410f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-sans-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ece8);--mute:light-dark(#66605c,#a99f99);--line:light-dark(#e4e0dc,#2e2522);--soft:light-dark(#f6f3f0,#1c1512);--red:light-dark(#e8410f,#ff6a3d);--redsoft:light-dark(#fff0ea,#3a1a10)}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/instrument-sans-latin.woff2) format("woff2")}
+@font-face{font-family:"Sofia Sans Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/sofia-sans-condensed-800-latin.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#111111;--mute:#66605c;--line:#e4e0dc;--soft:#f6f3f0;--red:#e8410f;--redsoft:#fff0ea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#120d0b;--ink:#f3ece8;--mute:#a99f99;--line:#2e2522;--soft:#1c1512;--red:#ff6a3d;--redsoft:#3a1a10}}
+:root[data-theme=dark]{--bg:#120d0b;--ink:#f3ece8;--mute:#a99f99;--line:#2e2522;--soft:#1c1512;--red:#ff6a3d;--redsoft:#3a1a10}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 .band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header.top{border-bottom:3px solid var(--ink)}
@@ -149,7 +153,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:32px}
 .ctaband{background:var(--ink);color:var(--bg)}
 .ctaband .btn{border-color:var(--bg);background:var(--ink);color:var(--bg)}
 .ctaband .btn.red{border-color:var(--red);background:var(--red);color:#fff}
-.ctaband .alt{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.ctaband .alt{color:var(--bg);opacity:.75}
 .ctawrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 40px;align-items:center}
 @media(max-width:760px){.ctawrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:0}.stack td.c1{grid-column:1/-1}.stack td.c2{grid-column:1}.stack td.c3{grid-column:2;grid-row:2 / span 2;align-self:center}.stack td.c4{grid-column:1}}
@@ -430,16 +434,19 @@ function render(){figs();rows();deadlines();phone()}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2200)}
 
 let asking=null;
+const dlg=$("dlg");
+const openDlg=()=>{if(typeof dlg.showModal==="function")dlg.showModal();else{dlg.setAttribute("open","");dlg.style.position="fixed";dlg.style.top="10vh";dlg.style.zIndex="10"}};
+const closeDlg=()=>{if(typeof dlg.close==="function")dlg.close();else dlg.removeAttribute("open")};
 $("rows").addEventListener("click",e=>{
   const b=e.target.closest("[data-ask]"); if(!b) return;
   const c=st.clients.find(x=>x.id===Number(b.dataset.ask)); asking=c;
   const falt=c.docs.filter(d=>!d[1]).map(d=>"• "+d[0]).join("\n");
   $("dlg-t").textContent="Pedir papeles a "+c.n;
   $("msg").value=`Hola ${c.tel}, ¿cómo andás? Para cerrar noviembre nos falta:\n${falt}\n\nPodés subirlo acá, una foto alcanza: aldia.uy/s/${c.id}x7\n\nGracias, Estudio Contable Demo`;
-  $("dlg").showModal();
+  openDlg();
 });
-$("dlgform").addEventListener("submit",e=>{e.preventDefault();if(asking){asking.last="hoy";render();toast("Aviso registrado para "+asking.n)}$("dlg").close()});
-$("cancel").addEventListener("click",()=>$("dlg").close());
+$("dlgform").addEventListener("submit",e=>{e.preventDefault();if(asking){asking.last="hoy";render();toast("Aviso registrado para "+asking.n)}closeDlg()});
+$("cancel").addEventListener("click",()=>closeDlg());
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("msg").value);toast("Texto copiado")}catch(_){$("msg").select();toast("Seleccioná y copiá el texto")}});
 ["all","miss","ok"].forEach(f=>$("f-"+f).addEventListener("click",()=>{st.filter=f;rows()}));
 $("q").addEventListener("input",e=>{st.q=e.target.value;rows()});
