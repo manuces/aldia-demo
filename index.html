@@ -89,11 +89,36 @@ p{margin:0}
 .step{padding-top:22px;border-top:2px solid var(--ink)}
 .step svg{width:30px;height:30px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
 .step p{color:var(--mute);margin-top:8px}
-.app{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+.wrap.wide{max-width:1300px}
+.app{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:clamp(20px,2.6vw,36px);align-items:start}
+@media(max-width:1100px){.app{grid-template-columns:minmax(0,1fr)}.pane-phone{max-width:420px;margin-inline:auto;width:100%}}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px}
+@media(min-width:640px){.wgrid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+.venc{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+@media(min-width:640px){.venc{border-top:0;border-left:1px solid var(--line);padding:0 0 0 24px}}
+.venc h3{font-size:20px;margin-bottom:6px}
+.venc ul{list-style:none;margin:0;padding:0}
+.venc li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.venc li:last-child{border-bottom:0}
+.venc .d{font:800 32px/.9 "Sofia Sans Condensed",sans-serif;text-align:right}
+.venc .d small{display:block;font:600 12px "Instrument Sans",system-ui,sans-serif;color:var(--mute);margin-top:4px}
+.venc li.soon .d{color:var(--red)}
+.venc .t{font-weight:600;font-size:15px}
+.venc .s{font-size:13px;color:var(--mute);margin-top:1px}
+.vtag{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--redsoft);color:var(--red)}
+.vtag.ok{background:var(--soft);color:var(--mute)}
+.vnote{font-size:12.5px;color:var(--mute);margin:10px 0 14px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.feat svg{width:26px;height:26px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.feat h3{font-size:21px}
+.feat p{color:var(--mute);font-size:15.5px;margin-top:6px}
 .tabs{display:none;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:18px;gap:4px}
 .tabs button{flex:1;border:0;background:transparent;color:var(--mute);font:600 15px "Instrument Sans",system-ui,sans-serif;min-height:42px;border-radius:999px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.tabs{display:flex}.app[data-view=panel] .pane-phone,.app[data-view=phone] .pane-panel{display:none}}
+@media(max-width:860px){.tabs{display:flex}.app[data-view=panel] .pane-phone,.app[data-view=phone] .pane-panel{display:none}}
 .win{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 .wbar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
 .wbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
@@ -104,7 +129,7 @@ p{margin:0}
 .next{font-size:14px;color:var(--mute)}
 .next strong{color:var(--red);font-weight:600}
 .rows{margin-top:14px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,120px) auto;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,104px) auto;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .row .n{font-weight:600;font-size:15px}
 .row .r{font-size:13px;color:var(--mute)}
 .row .c{font-size:13px;color:var(--mute);margin-top:4px;white-space:nowrap}
@@ -255,7 +280,7 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
 </section>
 
 <section class="sec" id="demo">
-  <div class="wrap">
+  <div class="wrap wide">
     <div class="head">
       <h2>Probalo vos</h2>
       <p class="lede">Ponete en el lugar de tu cliente: tocá <b>Subir foto</b> en el celular y mirá cómo le llega al estudio. Es una simulación con datos de ejemplo.</p>
@@ -270,7 +295,14 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
           <div class="wbar"><i></i><i></i><i></i><span>Panel del estudio</span></div>
           <div class="wbody">
             <div class="sum"><b id="sum">Cierre de noviembre</b><span class="next" id="next"></span></div>
-            <div class="rows" id="rows"></div>
+            <div class="wgrid">
+              <div class="rows" id="rows"></div>
+              <aside class="venc" aria-label="Vencimientos de diciembre">
+                <h3>Vencimientos de diciembre</h3>
+                <ul id="dl"></ul>
+                <p class="vnote">Solo los que aplican a tus clientes. También se cargan los de BPS. Fechas del <a href="https://www.impo.com.uy/bases/resoluciones-dgi/2284-2025">calendario DGI 2026</a>.</p>
+              </aside>
+            </div>
             <div class="wfoot"><span>Datos de ejemplo</span><button id="reset" type="button">Reiniciar demo</button></div>
           </div>
         </div>
@@ -291,7 +323,24 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
   </div>
 </section>
 
-<section class="sec soft" id="ahorro">
+<section class="sec soft" id="todo">
+  <div class="wrap">
+    <div class="head">
+      <h2>Todo lo que hace por vos</h2>
+      <p class="lede">Cada función está pensada para sacarte una tarea repetitiva de encima.</p>
+    </div>
+    <div class="feats">
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><h3>Recordatorios automáticos</h3><p>Por WhatsApp y email, el día del mes que elijas. No tenés que acordarte de pedir.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><h3>Insiste solo con quien falta</h3><p>Segundo y tercer aviso automáticos. Nunca le escribe de nuevo al que ya cumplió.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg><h3>Con el nombre de tu estudio</h3><p>Tus clientes ven tu marca en cada mensaje y en la página donde suben los papeles.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Vencimientos DGI y BPS</h3><p>Cruzados con tus clientes: sabés qué atraso pone en riesgo qué vencimiento.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3>Todo ordenado por cliente y mes</h3><p>Descargás los archivos listos para trabajar, sin rastrear adjuntos en el chat.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><h3>Historial de cada pedido</h3><p>Cuándo se pidió, cuántas veces y qué mandó cada cliente. Se terminó el “nunca me llegó”.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ahorro">
   <div class="wrap roi">
     <div>
       <h2>¿Cuánto tiempo se te va en reclamar papeles?</h2>
@@ -326,7 +375,7 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
   </div>
 </section>
 
-<section class="sec" id="precio">
+<section class="sec soft" id="precio">
   <div class="wrap">
     <div class="head center">
       <h2>Un precio simple</h2>
@@ -348,7 +397,7 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
   </div>
 </section>
 
-<section class="sec soft" id="preguntas">
+<section class="sec" id="preguntas">
   <div class="wrap">
     <div class="head center"><h2>Preguntas frecuentes</h2></div>
     <div class="faq">
@@ -403,6 +452,13 @@ const SEED=[
   {id:4,n:"Café del Puerto SAS",r:"IVA general",who:"Valentina",docs:[["Facturas de compras",1],["Cierre de caja",0],["Recibos de sueldo",1],["Extracto bancario",0]],last:"Avisado el 1 dic"},
   {id:5,n:"Transporte Rocha SAS",r:"IVA general",who:"Andrés",docs:[["Facturas de compras",1],["Facturas de ventas",1],["Gasoil y peajes",1],["Recibos de sueldo",1]],last:"Completo el 2 dic"}
 ];
+const DL=[
+  {day:21,wd:"lun",t:"IVA mínimo",s:"Período noviembre",who:["lite"]},
+  {day:22,wd:"mar",t:"Impuesto al Patrimonio",s:"Tercer anticipo 2026",who:["sas"]},
+  {day:30,wd:"mié",t:"IRPF / IASS",s:"5ª cuota del saldo 2025",who:["prof"]}
+];
+const TAGS={1:["sas"],2:["lite"],3:["prof"],4:["sas"],5:["sas"]};
+const TODAY=4;
 const clone=o=>JSON.parse(JSON.stringify(o));
 let st={clients:clone(SEED),pick:2,flash:0};
 const miss=c=>c.docs.filter(d=>!d[1]).length;
@@ -411,7 +467,13 @@ const narrow=()=>window.matchMedia("(max-width:860px)").matches;
 function panel(){
   const cs=st.clients, done=cs.filter(c=>!miss(c)).length, pend=cs.length-done;
   $("sum").textContent=`Cierre de noviembre: ${done} de ${cs.length} completos`;
-  $("next").innerHTML=pend?`Próximo vencimiento: <strong>IMESI, vie 11 dic</strong>`:"Todos al día para el próximo vencimiento";
+  const nx=DL.find(d=>d.day>=TODAY);
+  $("next").innerHTML=nx?`Próximo vencimiento: <strong>${esc(nx.t)}, ${nx.wd} ${nx.day} dic</strong>`:"";
+  $("dl").innerHTML=DL.map(d=>{
+    const af=cs.filter(c=>TAGS[c.id].some(t=>d.who.includes(t))), late=af.filter(c=>miss(c)>0).length;
+    const names=af.length<=2?af.map(c=>c.n).join(" y "):`${af.length} clientes`;
+    return `<li class="${d===nx?"soon":""}"><div class="d">${d.day}<small>${d.wd}</small></div><div><div class="t">${esc(d.t)}</div><div class="s">${esc(d.s)} · ${esc(names)}</div><span class="vtag${late?"":" ok"}">${late?(late===1?"1 sin papeles":`${late} sin papeles`):"Papeles completos"}</span></div></li>`;
+  }).join("");
   const list=cs.slice().sort((a,b)=>miss(b)-miss(a));
   $("rows").innerHTML=list.map(c=>{
     const k=miss(c);
