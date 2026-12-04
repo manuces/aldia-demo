@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlDía panel contable</title>
+<title>AlDía · Tus clientes te mandan los papeles a tiempo</title>
+<meta name="description" content="Para estudios contables de Uruguay: tus clientes reciben un aviso por WhatsApp, suben facturas y recibos desde el celular, y vos ves en un panel quién falta, cruzado con los vencimientos de DGI y BPS.">
+<meta property="og:title" content="AlDía · Tus clientes te mandan los papeles a tiempo">
+<meta property="og:description" content="Dejá de perseguir papeles por WhatsApp. Avisos automáticos, subida desde el celular y un semáforo por cliente. Probá la demo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manuces.github.io/aldia-demo/">
+<meta property="og:locale" content="es_UY">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8410f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -94,6 +101,29 @@ textarea{width:100%;min-height:170px;font:16px/1.45 "Instrument Sans";border:1px
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 footer{border-top:3px solid var(--ink)}
+.hero{border-bottom:1px solid var(--line)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+h1.big{font-size:clamp(36px,5.2vw,58px);margin-bottom:14px}
+.big2{font-size:clamp(28px,3.4vw,40px);margin:6px 0 10px;letter-spacing:-.02em}
+.wins{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.wins li{padding:14px 0;border-bottom:1px solid var(--line)}
+.wins strong{display:block;font-size:17px}
+.wins span{color:var(--mute);font-size:15px}
+.live{display:inline-block;font-size:13px;font-weight:600;color:var(--red);background:var(--redsoft);padding:3px 10px;border-radius:99px}
+.try{display:flex;flex-wrap:wrap;gap:8px 24px;margin:4px 0 0;padding-left:1.2em;color:var(--mute);font-size:15px}
+.try li{flex:1 1 15em}
+.try b{color:var(--ink)}
+.roigrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(24px,4vw,56px);align-items:center}
+@media(max-width:760px){.roigrid{grid-template-columns:minmax(0,1fr)}}
+.inputs{margin-top:18px}
+.inputs label{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;margin-top:14px}
+.inputs output{font-variant-numeric:tabular-nums;color:var(--red);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--red);min-height:32px}
+.roiout{border:3px solid var(--ink);border-radius:14px;padding:22px}
+.hrs,.sav{font:800 clamp(44px,6vw,64px)/1 "Sofia Sans Condensed",sans-serif;margin:4px 0 14px}
+.sav{color:var(--red)}
+.ratio{font-weight:600;padding:10px 12px;border-radius:10px;background:var(--soft)}
 .nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px}
 .nav a{color:var(--ink);text-decoration:none;font-weight:600}
 .nav a:hover{text-decoration:underline}
@@ -134,10 +164,30 @@ footer{border-top:3px solid var(--ink)}
 </header>
 
 <main>
-<section class="band">
+<section class="band hero">
+  <div class="wrap herogrid">
+    <div>
+      <h1 class="big">Tus clientes te mandan los papeles a tiempo. Sin que los persigas.</h1>
+      <p class="lede" style="font-size:18px">Para estudios contables de Uruguay. AlDía les avisa por WhatsApp, ellos suben fotos o PDF desde el celular, y vos ves en un solo panel quién falta, cruzado con los vencimientos de DGI y BPS.</p>
+      <div class="cta" style="margin-top:20px"><a class="btn red" href="#demo">Probá la demo</a><a class="btn" href="#reservar">Reservar lugar fundador</a></div>
+    </div>
+    <ul class="wins">
+      <li><strong>Cero “¿me mandaste las facturas?”</strong><span>Los recordatorios salen solos e insisten solo a quien no subió nada.</span></li>
+      <li><strong>Con el nombre de tu estudio</strong><span>Tus clientes ven tu marca, no la nuestra.</span></li>
+      <li><strong>Nada que instalar</strong><span>Ni para vos ni para tus clientes: un enlace y una foto.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="demo" style="padding-bottom:12px">
   <div class="wrap">
-    <h1 id="headline">Diciembre: faltan papeles de varios clientes</h1>
-    <p class="lede">Cada mes, en un solo lugar: qué papeles faltan, a quién pedírselos y qué vence. El cliente sube todo desde el celular, sin instalar nada.</p>
+    <div class="live">Demo en vivo · datos de ejemplo del cierre de noviembre</div>
+    <h2 id="headline" class="big2">Diciembre: faltan papeles de varios clientes</h2>
+    <ol class="try">
+      <li>Tocá <b>Pedir por WhatsApp</b> y mirá el mensaje que se arma solo.</li>
+      <li>Más abajo, subí cualquier foto <b>como si fueras el cliente</b>. No se envía nada.</li>
+      <li>Volvé al panel: <b>el semáforo ya se actualizó</b>.</li>
+    </ol>
     <div class="figs" id="figs"></div>
   </div>
 </section>
@@ -181,14 +231,43 @@ footer{border-top:3px solid var(--ink)}
       </ol>
       <label class="f" for="pick">Probar como cliente</label>
       <select id="pick"></select>
+      <p class="note" style="margin-top:8px">Tocá <b>Subir</b> en el celular y elegí cualquier imagen o PDF. Queda solo en tu navegador.</p>
     </div>
     <div class="phone" aria-label="Vista del cliente en el celular">
       <div class="ph-status"><span>9:41</span><span>●●● 4G</span></div>
       <div class="ph-head">
-        <div class="k">Al<b>Día</b></div>
+        <div class="k">Estudio Contable Demo</div>
+        <div style="font-size:11px;color:#888;margin-top:2px">vía AlDía</div>
         <p id="ph-hi"></p>
       </div>
       <div class="ph-body" id="ph-body"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ahorro">
+  <div class="wrap roigrid">
+    <div>
+      <h2 style="font-size:clamp(30px,3.6vw,42px)">¿Cuánto te cuesta hoy perseguir papeles?</h2>
+      <p class="lede">Cambiá los números por los de tu estudio.</p>
+      <div class="inputs">
+        <label for="r-n">Clientes con movimiento mensual<output id="o-n"></output></label>
+        <input type="range" id="r-n" min="5" max="150" step="5" value="40">
+        <label for="r-m">Minutos por cliente por mes pidiendo y reclamando papeles<output id="o-m"></output></label>
+        <input type="range" id="r-m" min="5" max="60" step="5" value="20">
+        <label for="r-c">Costo de una hora de tu equipo (US$)<output id="o-c"></output></label>
+        <input type="range" id="r-c" min="4" max="30" step="1" value="9">
+        <label for="r-p">Cuánto de ese tiempo te ahorra AlDía<output id="o-p"></output></label>
+        <input type="range" id="r-p" min="20" max="80" step="10" value="50">
+      </div>
+    </div>
+    <div class="roiout" aria-live="polite">
+      <div class="note">Hoy se van por mes</div>
+      <div class="hrs"><span id="o-h"></span> horas</div>
+      <div class="note">Con AlDía recuperás</div>
+      <div class="sav"><span id="o-s"></span></div>
+      <div class="ratio" id="o-r"></div>
+      <p class="note" style="margin:14px 0 0">Es una estimación con tus números, no una promesa. El costo por hora incluye sueldo y aportes.</p>
     </div>
   </div>
 </section>
@@ -211,7 +290,7 @@ footer{border-top:3px solid var(--ink)}
     <div class="pcard">
       <div class="note">Precio fundador</div>
       <div class="amt">US$ 29<span>/mes</span></div>
-      <div class="note">Precio regular: <s>US$ 49</s>. El tuyo queda fijo.</div>
+      <div class="note">Menos de US$ 1 por día. Precio regular: <s>US$ 49</s>. El tuyo queda fijo.</div>
       <div class="guar"><strong>Garantía de 30 días.</strong> Si en el primer mes no te ahorra tiempo, te devolvemos el dinero. Sin permanencia: cancelás cuando quieras.</div>
       <div class="cta" data-cta></div>
     </div>
@@ -373,6 +452,18 @@ $("ph-body").addEventListener("change",e=>{
 $("reset").addEventListener("click",()=>{st={clients:clone(SEED),filter:"miss",q:"",pick:1};$("q").value="";render();toast("Demo reiniciada")});
 render();
 document.querySelectorAll("[data-cta]").forEach(el=>el.innerHTML=ctaHTML());
+const PRICE=29;
+function roi(){
+  const n=+$("r-n").value, m=+$("r-m").value, c=+$("r-c").value, p=+$("r-p").value;
+  const h=n*m/60, saved=h*p/100*c;
+  $("o-n").textContent=n; $("o-m").textContent=m+" min"; $("o-c").textContent="US$ "+c; $("o-p").textContent=p+"%";
+  $("o-h").textContent=h.toLocaleString("es-UY",{maximumFractionDigits:1});
+  $("o-s").textContent="US$ "+Math.round(saved)+" /mes";
+  const x=saved/PRICE;
+  $("o-r").textContent=x>=1.2?`Eso es ${x.toLocaleString("es-UY",{maximumFractionDigits:1})} veces lo que cuesta AlDía.`:x>=0.8?"Más o menos lo que cuesta AlDía, sin contar los vencimientos que no se te escapan.":"Con pocos clientes el ahorro es chico: AlDía te conviene más a medida que crecés.";
+}
+["r-n","r-m","r-c","r-p"].forEach(id=>$(id).addEventListener("input",roi));
+roi();
 }
 </script>
 </body>
