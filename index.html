@@ -94,6 +94,34 @@ textarea{width:100%;min-height:170px;font:16px/1.45 "Instrument Sans";border:1px
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 footer{border-top:3px solid var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600}
+.nav a:hover{text-decoration:underline}
+.nav a.go{background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none}
+.pricegrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.pricegrid{grid-template-columns:minmax(0,1fr)}}
+.incl{list-style:none;padding:0;margin:18px 0 0}
+.incl li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+.incl li::before{content:"✓";position:absolute;left:4px;font-weight:700;color:var(--red)}
+.pcard{border:3px solid var(--ink);border-radius:14px;padding:22px}
+.amt{font:800 clamp(56px,7vw,76px)/1 "Sofia Sans Condensed",sans-serif;margin:6px 0}
+.amt span{font-size:22px;color:var(--mute);margin-left:4px}
+.guar{margin:16px 0;padding:12px;border-radius:10px;background:var(--redsoft);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.cta .alt{font-size:14px;color:var(--mute);width:100%}
+.faqband{background:var(--soft);border-top:1px solid var(--line)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:3px solid var(--ink)}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;list-style-position:outside}
+.faq p{margin:0 0 14px;color:var(--mute)}
+.ctaband{background:var(--ink);color:var(--bg)}
+.ctaband .btn{border-color:var(--bg);background:var(--ink);color:var(--bg)}
+.ctaband .btn.red{border-color:var(--red);background:var(--red);color:#fff}
+.ctaband .alt{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.ctawrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 40px;align-items:center}
+@media(max-width:760px){.ctawrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:0}.stack td.c1{grid-column:1/-1}.stack td.c2{grid-column:1}.stack td.c3{grid-column:2;grid-row:2 / span 2;align-self:center}.stack td.c4{grid-column:1}}
 </style>
 </head>
@@ -101,7 +129,7 @@ footer{border-top:3px solid var(--ink)}
 <header class="top band" style="padding-block:14px">
   <div class="wrap">
     <div class="brand">Al<b>Día</b></div>
-    <div class="who">Estudio Contable Demo · diciembre 2026</div>
+    <nav class="nav" aria-label="Secciones"><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a><a class="go" href="#reservar">Reservar lugar</a></nav>
   </div>
 </header>
 
@@ -166,10 +194,60 @@ footer{border-top:3px solid var(--ink)}
 </section>
 </main>
 
-<footer class="band">
-  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center">
-    <div><strong>Precio fundador, primeros 5 estudios:</strong> US$ 29 por mes fijo, configuración incluida. Si en 30 días no te ahorra tiempo, te devolvemos el dinero.</div>
-    <div class="note">Prototipo de demostración. Ningún dato se envía a ningún lado.</div>
+<section class="band" id="precio">
+  <div class="wrap pricegrid">
+    <div>
+      <h2 style="font-size:clamp(30px,3.6vw,42px)">Precio fundador para los primeros 5 estudios</h2>
+      <p class="lede">Los estudios que se suman ahora ayudan a darle forma al producto. A cambio, se quedan con el precio más bajo mientras sigan con nosotros.</p>
+      <ul class="incl">
+        <li>Hasta 150 clientes por estudio</li>
+        <li>Recordatorios automáticos por WhatsApp y email</li>
+        <li>Portal para que tus clientes suban fotos o PDF desde el celular</li>
+        <li>Calendario de vencimientos DGI y BPS cruzado con cada cliente</li>
+        <li>Configuración inicial hecha por nosotros: nos pasás la lista y listo</li>
+        <li>Soporte directo por WhatsApp con quien lo desarrolla</li>
+      </ul>
+    </div>
+    <div class="pcard">
+      <div class="note">Precio fundador</div>
+      <div class="amt">US$ 29<span>/mes</span></div>
+      <div class="note">Precio regular: <s>US$ 49</s>. El tuyo queda fijo.</div>
+      <div class="guar"><strong>Garantía de 30 días.</strong> Si en el primer mes no te ahorra tiempo, te devolvemos el dinero. Sin permanencia: cancelás cuando quieras.</div>
+      <div class="cta" data-cta></div>
+    </div>
+  </div>
+</section>
+
+<section class="band faqband" id="preguntas">
+  <div class="wrap">
+    <h2 style="font-size:clamp(30px,3.6vw,42px)">Preguntas frecuentes</h2>
+    <div class="faq">
+      <details open><summary>¿Mis clientes tienen que instalar algo?</summary><p>No. Les llega un mensaje con un enlace, lo abren en el celular y suben una foto o un PDF. No necesitan usuario ni contraseña.</p></details>
+      <details><summary>¿Qué pasa si un cliente no sube nada?</summary><p>AlDía le vuelve a escribir automáticamente en las fechas que vos elijas (por ejemplo el 1, el 5 y el 10 de cada mes) y te muestra en rojo a quién conviene llamar.</p></details>
+      <details><summary>¿Reemplaza mi sistema contable?</summary><p>No. Convive con el que ya usás. AlDía se ocupa de juntar los papeles y avisarte qué falta; después descargás todo ordenado por cliente y por mes.</p></details>
+      <details><summary>¿Los datos de mis clientes están seguros?</summary><p>Cada estudio ve solo su información. Los archivos se transmiten y se guardan cifrados, no se comparten con terceros y se tratan según la Ley 18.331 de protección de datos personales. Si lo necesitás, firmamos un acuerdo de confidencialidad.</p></details>
+      <details><summary>¿Quién hace la configuración?</summary><p>Nosotros. Nos pasás la lista de clientes y qué papeles le pedís a cada uno, y lo dejamos funcionando. Si después querés cambiar algo, lo hacés vos en un minuto.</p></details>
+      <details><summary>¿Cuándo puedo empezar?</summary><p>Los estudios fundadores arrancan con el cierre de enero de 2027. Reservás tu lugar ahora y empezás a pagar recién cuando lo estás usando.</p></details>
+      <details><summary>¿Hay contrato o permanencia?</summary><p>No. Es mes a mes. Si no te sirve, cancelás y listo; si es dentro del primer mes, te devolvemos lo que pagaste.</p></details>
+      <details><summary>¿Y si tengo más de 150 clientes?</summary><p>Escribinos y lo vemos. Para estudios grandes armamos un plan a medida.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band ctaband" id="reservar">
+  <div class="wrap ctawrap">
+    <div>
+      <h2 style="font-size:clamp(30px,3.6vw,42px);margin-bottom:6px">Dejá de perseguir papeles en el cierre de enero</h2>
+      <p style="margin:0">Quedan lugares para estudios fundadores. Reservar no te compromete a pagar hasta que lo estés usando.</p>
+    </div>
+    <div class="cta" data-cta></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:18px">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:center">
+    <div class="brand" style="font-size:20px">Al<b>Día</b></div>
+    <div class="note">Hecho en Uruguay. El panel de arriba es una demostración con datos de ejemplo: no se envía ningún dato.</div>
   </div>
 </footer>
 
@@ -188,6 +266,17 @@ footer{border-top:3px solid var(--ink)}
 
 <script>
 {
+/* Datos de contacto: completar y volver a publicar. Vacíos = se muestra un texto alternativo. */
+const CONTACT={whatsapp:"",email:""}; /* whatsapp: solo números con código de país, ej. 59899123456 */
+const ctaHTML=()=>{
+  const w=CONTACT.whatsapp.replace(/\D/g,""), m=CONTACT.email.trim(), out=[];
+  const txt=encodeURIComponent("Hola, quiero reservar un lugar de estudio fundador en AlDía.");
+  if(w) out.push(`<a class="btn red" href="https://wa.me/${w}?text=${txt}">Reservar por WhatsApp</a>`);
+  if(m) out.push(`<a class="btn" href="mailto:${encodeURIComponent(m)}?subject=${encodeURIComponent("Reserva AlDía")}">Escribir por email</a><span class="alt">${esc(m)}${w?` · WhatsApp +${esc(w)}`:""}</span>`);
+  else if(w) out.push(`<span class="alt">WhatsApp +${esc(w)}</span>`);
+  if(!out.length) out.push(`<span class="alt" style="font-size:16px">Para reservar, respondé el mensaje por el que te llegó este enlace.</span>`);
+  return out.join("");
+};
 const DEADLINES=[
   {day:11,wd:"vie",t:"IMESI",s:"Período noviembre 2026",who:["iva"]},
   {day:14,wd:"lun",t:"ANCAP",s:"Período octubre 2026",who:[]},
@@ -283,6 +372,7 @@ $("ph-body").addEventListener("change",e=>{
 });
 $("reset").addEventListener("click",()=>{st={clients:clone(SEED),filter:"miss",q:"",pick:1};$("q").value="";render();toast("Demo reiniciada")});
 render();
+document.querySelectorAll("[data-cta]").forEach(el=>el.innerHTML=ctaHTML());
 }
 </script>
 </body>
