@@ -58,6 +58,7 @@ p{margin:0}
 .hero{padding-block:clamp(48px,7vw,96px) clamp(56px,8vw,112px)}
 .herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,80px);align-items:center}
 @media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.kick{display:inline-block;margin-bottom:18px;font-size:14px;font-weight:600;padding:5px 13px;border-radius:999px;background:var(--redsoft);color:var(--red)}
 .trust{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--mute)}
 .trust li{position:relative;padding-left:22px;white-space:nowrap}
 .trust li::before{content:"";position:absolute;left:2px;top:7px;width:11px;height:6px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg)}
@@ -233,6 +234,7 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
 <section class="hero">
   <div class="wrap herogrid">
     <div>
+      <p class="kick">Para arrancar 2027 con el pie derecho</p>
       <h1>Tus clientes te mandan los papeles a tiempo.</h1>
       <p class="lede">AlDía se los pide por WhatsApp, ellos los suben desde el celular y vos ves en un panel quién falta. Hecho para estudios contables de Uruguay.</p>
       <div class="actions">
@@ -242,9 +244,9 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
       <ul class="trust"><li>Sin instalar nada</li><li>Con el nombre de tu estudio</li><li>Sin permanencia</li></ul>
     </div>
     <div class="shot" aria-hidden="true">
-      <div class="ntf"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><div class="nh"><b>Estudio Contable Demo</b><span>ahora</span></div><p>Hola Marta, para cerrar noviembre nos falta el resumen de ventas. Una foto alcanza: <u>aldia.uy/s/1x7</u></p></div></div>
+      <div class="ntf"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><div class="nh"><b>Estudio Contable Demo</b><span>ahora</span></div><p>Hola Marta, para cerrar el año nos falta el resumen de ventas. Una foto alcanza: <u>aldia.uy/s/1x7</u></p></div></div>
       <div class="board">
-        <div class="bt"><b>Cierre de noviembre</b><span>3 de 5 completos</span></div>
+        <div class="bt"><b>Cierre de diciembre</b><span>3 de 5 completos</span></div>
         <div class="brow"><span class="n">Transporte Rocha SAS</span><span class="m"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span><span class="chip ok">Completo</span></div>
         <div class="brow"><span class="n">Panadería La Espiga</span><span class="m"><i class="ok"></i><i></i><i></i></span><span class="chip miss">Faltan 2</span></div>
         <div class="brow"><span class="n">Taller Mecánico Sosa</span><span class="m"><i class="ok"></i><i class="ok"></i></span><span class="chip ok">Completo</span></div>
