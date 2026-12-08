@@ -3,15 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlDía · Tus clientes te mandan los papeles a tiempo</title>
-<meta name="description" content="Para estudios contables de Uruguay: AlDía les pide los papeles a tus clientes por WhatsApp, ellos los suben desde el celular y vos ves quién falta.">
-<meta property="og:title" content="AlDía · Tus clientes te mandan los papeles a tiempo">
-<meta property="og:description" content="Dejá de perseguir papeles por WhatsApp. Avisos automáticos, subida desde el celular y un panel con quién falta. Probá la demo.">
+<title data-i18n="title">AlDía · Tus clientes te mandan los papeles a tiempo</title>
+<meta name="description" data-i18n-attr="content:metaDesc" content="Para estudios contables de Uruguay: AlDía les pide los papeles a tus clientes por WhatsApp, ellos los suben desde el celular y vos ves quién falta.">
+<meta property="og:title" data-i18n-attr="content:title" content="AlDía · Tus clientes te mandan los papeles a tiempo">
+<meta property="og:description" data-i18n-attr="content:ogDesc" content="Dejá de perseguir papeles por WhatsApp. Avisos automáticos, subida desde el celular y un panel con quién falta. Probá la demo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://manuces.github.io/aldia-demo/">
-<meta property="og:locale" content="es_UY">
+<meta property="og:locale" data-i18n-attr="content:ogLocale" content="es_UY">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8410f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+(function(){var d=document.documentElement,l=null,n,i;
+try{l=new URLSearchParams(location.search).get("lang")}catch(e){}
+if(l!=="en"&&l!=="es"){try{l=localStorage.getItem("aldia-lang")}catch(e){}}
+if(l!=="en"&&l!=="es"){n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];l="en";for(i=0;i<n.length;i++)if(/^es(-|$)/i.test(n[i])){l="es";break}}
+window.LANG=l;d.lang=l;
+if(l==="en"){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},2500)}})();
+</script>
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sofia-sans-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -214,6 +222,12 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
 .toast.on{opacity:1;transform:none;pointer-events:auto}
 .toast button{border:0;background:var(--btn);color:#fff;font:600 13px "Instrument Sans",system-ui,sans-serif;border-radius:999px;min-height:34px;padding:0 14px;cursor:pointer;white-space:nowrap}
 .toast button[hidden]{display:none}
+.i18n-wait body{visibility:hidden}
+.lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;font:600 13px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.03em}
+.lang button{min-width:34px;min-height:30px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:inherit;cursor:pointer}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);cursor:default}
+@media(max-width:720px){.nav{gap:12px}}
 @media(prefers-reduced-motion:reduce){.btn,.toast{transition:none}.row.flash{animation:none}}
 </style>
 </head>
@@ -221,11 +235,12 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#">Al<b>Día</b></a>
-    <nav class="nav" aria-label="Secciones">
-      <a class="t" href="#como">Cómo funciona</a>
-      <a class="t" href="#precio">Precio</a>
-      <a class="t" href="#preguntas">Preguntas</a>
-      <a class="btn red sm" href="#reservar">Reservar lugar</a>
+    <nav class="nav" aria-label="Secciones" data-i18n-attr="aria-label:navLabel">
+      <a class="t" href="#como" data-i18n="navHow">Cómo funciona</a>
+      <a class="t" href="#precio" data-i18n="navPrice">Precio</a>
+      <a class="t" href="#preguntas" data-i18n="navFaq">Preguntas</a>
+      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español">ES</button></div>
+      <a class="btn red sm" href="#reservar" data-i18n="navReserve">Reservar lugar</a>
     </nav>
   </div>
 </header>
@@ -234,23 +249,23 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
 <section class="hero">
   <div class="wrap herogrid">
     <div>
-      <p class="kick">Para arrancar 2027 con el pie derecho</p>
-      <h1>Tus clientes te mandan los papeles a tiempo.</h1>
-      <p class="lede">AlDía se los pide por WhatsApp, ellos los suben desde el celular y vos ves en un panel quién falta. Hecho para estudios contables de Uruguay.</p>
+      <p class="kick" data-i18n="kick">Para arrancar 2027 con el pie derecho</p>
+      <h1 data-i18n="h1">Tus clientes te mandan los papeles a tiempo.</h1>
+      <p class="lede" data-i18n="heroLede">AlDía se los pide por WhatsApp, ellos los suben desde el celular y vos ves en un panel quién falta. Hecho para estudios contables de Uruguay.</p>
       <div class="actions">
-        <a class="btn red" href="#demo">Probar la demo</a>
-        <a class="link" href="#precio">Ver precio</a>
+        <a class="btn red" href="#demo" data-i18n="tryDemo">Probar la demo</a>
+        <a class="link" href="#precio" data-i18n="seePrice">Ver precio</a>
       </div>
-      <ul class="trust"><li>Sin instalar nada</li><li>Con el nombre de tu estudio</li><li>Sin permanencia</li></ul>
+      <ul class="trust"><li data-i18n="trust1">Sin instalar nada</li><li data-i18n="trust2">Con el nombre de tu estudio</li><li data-i18n="trust3">Sin permanencia</li></ul>
     </div>
     <div class="shot" aria-hidden="true">
-      <div class="ntf"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><div class="nh"><b>Estudio Contable Demo</b><span>ahora</span></div><p>Hola Marta, para cerrar el año nos falta el resumen de ventas. Una foto alcanza: <u>aldia.uy/s/1x7</u></p></div></div>
+      <div class="ntf"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><div class="nh"><b data-i18n="firm">Estudio Contable Demo</b><span data-i18n="now">ahora</span></div><p data-i18n="ntf">Hola Marta, para cerrar el año nos falta el resumen de ventas. Una foto alcanza: <u>aldia.uy/s/1x7</u></p></div></div>
       <div class="board">
-        <div class="bt"><b>Cierre de diciembre</b><span>3 de 5 completos</span></div>
-        <div class="brow"><span class="n">Transporte Rocha SAS</span><span class="m"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span><span class="chip ok">Completo</span></div>
-        <div class="brow"><span class="n">Panadería La Espiga</span><span class="m"><i class="ok"></i><i></i><i></i></span><span class="chip miss">Faltan 2</span></div>
-        <div class="brow"><span class="n">Taller Mecánico Sosa</span><span class="m"><i class="ok"></i><i class="ok"></i></span><span class="chip ok">Completo</span></div>
-        <div class="brow"><span class="n">Café del Puerto SAS</span><span class="m"><i class="ok"></i><i class="ok"></i><i></i><i></i></span><span class="chip miss">Faltan 2</span></div>
+        <div class="bt"><b data-i18n="boardT">Cierre de diciembre</b><span data-i18n="boardS">3 de 5 completos</span></div>
+        <div class="brow"><span class="n">Transporte Rocha SAS</span><span class="m"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span><span class="chip ok" data-i18n="complete">Completo</span></div>
+        <div class="brow"><span class="n">Panadería La Espiga</span><span class="m"><i class="ok"></i><i></i><i></i></span><span class="chip miss" data-i18n="miss2">Faltan 2</span></div>
+        <div class="brow"><span class="n">Taller Mecánico Sosa</span><span class="m"><i class="ok"></i><i class="ok"></i></span><span class="chip ok" data-i18n="complete">Completo</span></div>
+        <div class="brow"><span class="n">Café del Puerto SAS</span><span class="m"><i class="ok"></i><i class="ok"></i><i></i><i></i></span><span class="chip miss" data-i18n="miss2">Faltan 2</span></div>
       </div>
     </div>
   </div>
@@ -259,23 +274,23 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
 <section class="sec soft" id="como">
   <div class="wrap">
     <div class="head">
-      <h2>Tres pasos, y el cierre de mes deja de ser una persecución</h2>
+      <h2 data-i18n="howH">Tres pasos, y el cierre de mes deja de ser una persecución</h2>
     </div>
     <div class="steps">
       <div class="step">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
-        <h3>Elegís qué pedirle a cada cliente</h3>
-        <p>Facturas, recibos, extractos. Lo definís una sola vez y nosotros te lo dejamos cargado.</p>
+        <h3 data-i18n="s1h">Elegís qué pedirle a cada cliente</h3>
+        <p data-i18n="s1p">Facturas, recibos, extractos. Lo definís una sola vez y nosotros te lo dejamos cargado.</p>
       </div>
       <div class="step">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-        <h3>AlDía avisa e insiste por vos</h3>
-        <p>Cada mes les escribe por WhatsApp a tus clientes y vuelve a insistir solo a los que no subieron nada.</p>
+        <h3 data-i18n="s2h">AlDía avisa e insiste por vos</h3>
+        <p data-i18n="s2p">Cada mes les escribe por WhatsApp a tus clientes y vuelve a insistir solo a los que no subieron nada.</p>
       </div>
       <div class="step">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
-        <h3>Vos ves quién falta, de un vistazo</h3>
-        <p>Un panel con lo que llegó y lo que no, cruzado con los vencimientos de DGI y BPS.</p>
+        <h3 data-i18n="s3h">Vos ves quién falta, de un vistazo</h3>
+        <p data-i18n="s3p">Un panel con lo que llegó y lo que no, cruzado con los vencimientos de DGI y BPS.</p>
       </div>
     </div>
   </div>
@@ -284,42 +299,42 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
 <section class="sec" id="demo">
   <div class="wrap wide">
     <div class="head">
-      <h2>Probalo vos</h2>
-      <p class="lede">Ponete en el lugar de tu cliente: tocá <b>Subir foto</b> en el celular y mirá cómo le llega al estudio. Es una simulación con datos de ejemplo.</p>
+      <h2 data-i18n="demoH">Probalo vos</h2>
+      <p class="lede" data-i18n="demoLede">Ponete en el lugar de tu cliente: tocá <b>Subir foto</b> en el celular y mirá cómo le llega al estudio. Es una simulación con datos de ejemplo.</p>
     </div>
     <div class="app" id="app" data-view="panel">
-      <div class="tabs" role="tablist" aria-label="Vista de la demo">
-        <button role="tab" id="t-panel" aria-selected="true">Tu panel</button>
-        <button role="tab" id="t-phone" aria-selected="false">Lo que ve tu cliente</button>
+      <div class="tabs" role="tablist" aria-label="Vista de la demo" data-i18n-attr="aria-label:tabsLabel">
+        <button role="tab" id="t-panel" aria-selected="true" data-i18n="tabPanel">Tu panel</button>
+        <button role="tab" id="t-phone" aria-selected="false" data-i18n="tabPhone">Lo que ve tu cliente</button>
       </div>
       <div class="pane-panel">
         <div class="win">
-          <div class="wbar"><i></i><i></i><i></i><span>Panel del estudio</span></div>
+          <div class="wbar"><i></i><i></i><i></i><span data-i18n="winTitle">Panel del estudio</span></div>
           <div class="wbody">
             <div class="sum"><b id="sum">Cierre de noviembre</b><span class="next" id="next"></span></div>
             <div class="wgrid">
               <div class="rows" id="rows"></div>
-              <aside class="venc" aria-label="Vencimientos de diciembre">
-                <h3>Vencimientos de diciembre</h3>
+              <aside class="venc" aria-label="Vencimientos de diciembre" data-i18n-attr="aria-label:vencH">
+                <h3 data-i18n="vencH">Vencimientos de diciembre</h3>
                 <ul id="dl"></ul>
-                <p class="vnote">Solo los que aplican a tus clientes. También se cargan los de BPS. Fechas del <a href="https://www.impo.com.uy/bases/resoluciones-dgi/2284-2025">calendario DGI 2026</a>.</p>
+                <p class="vnote" data-i18n="vnote">Solo los que aplican a tus clientes. También se cargan los de BPS. Fechas del <a href="https://www.impo.com.uy/bases/resoluciones-dgi/2284-2025">calendario DGI 2026</a>.</p>
               </aside>
             </div>
-            <div class="wfoot"><span>Datos de ejemplo</span><button id="reset" type="button">Reiniciar demo</button></div>
+            <div class="wfoot"><span data-i18n="sample">Datos de ejemplo</span><button id="reset" type="button" data-i18n="reset">Reiniciar demo</button></div>
           </div>
         </div>
       </div>
       <div class="pane-phone">
-        <div class="pick"><label for="pick">Ver como</label><select id="pick"></select></div>
-        <div class="phone" aria-label="Vista del cliente en el celular">
+        <div class="pick"><label for="pick" data-i18n="viewAs">Ver como</label><select id="pick"></select></div>
+        <div class="phone" aria-label="Vista del cliente en el celular" data-i18n-attr="aria-label:phoneLabel">
           <div class="ph-top">
-            <div class="k">Estudio Contable Demo</div>
-            <div class="v">vía AlDía</div>
+            <div class="k" data-i18n="firm">Estudio Contable Demo</div>
+            <div class="v" data-i18n="via">vía AlDía</div>
             <p id="ph-hi"></p>
           </div>
           <div class="ph-body" id="ph-body"></div>
         </div>
-        <p class="hint">Simulación: no tenés que elegir ningún archivo.</p>
+        <p class="hint" data-i18n="hint">Simulación: no tenés que elegir ningún archivo.</p>
       </div>
     </div>
   </div>
@@ -328,16 +343,16 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
 <section class="sec soft" id="todo">
   <div class="wrap">
     <div class="head">
-      <h2>Todo lo que hace por vos</h2>
-      <p class="lede">Cada función está pensada para sacarte una tarea repetitiva de encima.</p>
+      <h2 data-i18n="featH">Todo lo que hace por vos</h2>
+      <p class="lede" data-i18n="featLede">Cada función está pensada para sacarte una tarea repetitiva de encima.</p>
     </div>
     <div class="feats">
-      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><h3>Recordatorios automáticos</h3><p>Por WhatsApp y email, el día del mes que elijas. No tenés que acordarte de pedir.</p></div>
-      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><h3>Insiste solo con quien falta</h3><p>Segundo y tercer aviso automáticos. Nunca le escribe de nuevo al que ya cumplió.</p></div>
-      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg><h3>Con el nombre de tu estudio</h3><p>Tus clientes ven tu marca en cada mensaje y en la página donde suben los papeles.</p></div>
-      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Vencimientos DGI y BPS</h3><p>Cruzados con tus clientes: sabés qué atraso pone en riesgo qué vencimiento.</p></div>
-      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3>Todo ordenado por cliente y mes</h3><p>Descargás los archivos listos para trabajar, sin rastrear adjuntos en el chat.</p></div>
-      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><h3>Historial de cada pedido</h3><p>Cuándo se pidió, cuántas veces y qué mandó cada cliente. Se terminó el “nunca me llegó”.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><h3 data-i18n="f1h">Recordatorios automáticos</h3><p data-i18n="f1p">Por WhatsApp y email, el día del mes que elijas. No tenés que acordarte de pedir.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><h3 data-i18n="f2h">Insiste solo con quien falta</h3><p data-i18n="f2p">Segundo y tercer aviso automáticos. Nunca le escribe de nuevo al que ya cumplió.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg><h3 data-i18n="f3h">Con el nombre de tu estudio</h3><p data-i18n="f3p">Tus clientes ven tu marca en cada mensaje y en la página donde suben los papeles.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3 data-i18n="f4h">Vencimientos DGI y BPS</h3><p data-i18n="f4p">Cruzados con tus clientes: sabés qué atraso pone en riesgo qué vencimiento.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3 data-i18n="f5h">Todo ordenado por cliente y mes</h3><p data-i18n="f5p">Descargás los archivos listos para trabajar, sin rastrear adjuntos en el chat.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><h3 data-i18n="f6h">Historial de cada pedido</h3><p data-i18n="f6p">Cuándo se pidió, cuántas veces y qué mandó cada cliente. Se terminó el “nunca me llegó”.</p></div>
     </div>
   </div>
 </section>
@@ -345,34 +360,34 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
 <section class="sec" id="ahorro">
   <div class="wrap roi">
     <div>
-      <h2>¿Cuánto tiempo se te va en reclamar papeles?</h2>
-      <p class="lede">Dos preguntas rápidas sobre tu estudio.</p>
+      <h2 data-i18n="roiH">¿Cuánto tiempo se te va en reclamar papeles?</h2>
+      <p class="lede" data-i18n="roiLede">Dos preguntas rápidas sobre tu estudio.</p>
       <fieldset class="q">
-        <legend>¿A cuántos clientes les pedís papeles cada mes?</legend>
+        <legend data-i18n="q1">¿A cuántos clientes les pedís papeles cada mes?</legend>
         <div class="opts" data-q="n">
-          <button type="button" data-v="15">Hasta 20</button>
-          <button type="button" data-v="35" aria-pressed="true">20 a 50</button>
-          <button type="button" data-v="75">50 a 100</button>
-          <button type="button" data-v="130">Más de 100</button>
+          <button type="button" data-v="15" data-i18n="o1">Hasta 20</button>
+          <button type="button" data-v="35" data-i18n="o2" aria-pressed="true">20 a 50</button>
+          <button type="button" data-v="75" data-i18n="o3">50 a 100</button>
+          <button type="button" data-v="130" data-i18n="o4">Más de 100</button>
         </div>
       </fieldset>
       <fieldset class="q">
-        <legend>¿Cuánto te lleva conseguir los papeles de cada uno?</legend>
+        <legend data-i18n="q2">¿Cuánto te lleva conseguir los papeles de cada uno?</legend>
         <div class="opts" data-q="m">
-          <button type="button" data-v="8">Menos de 10 min</button>
-          <button type="button" data-v="20" aria-pressed="true">10 a 30 min</button>
-          <button type="button" data-v="45">Más de 30 min</button>
+          <button type="button" data-v="8" data-i18n="m1">Menos de 10 min</button>
+          <button type="button" data-v="20" data-i18n="m2" aria-pressed="true">10 a 30 min</button>
+          <button type="button" data-v="45" data-i18n="m3">Más de 30 min</button>
         </div>
-        <p class="qhelp">Contando mensajes, llamadas, recordatorios y buscar adjuntos perdidos.</p>
+        <p class="qhelp" data-i18n="qhelp">Contando mensajes, llamadas, recordatorios y buscar adjuntos perdidos.</p>
       </fieldset>
     </div>
     <div class="res" aria-live="polite">
-      <div class="l">Hoy se te van por mes</div>
+      <div class="l" data-i18n="resL">Hoy se te van por mes</div>
       <div class="big" id="o-h"></div>
       <div class="sub" id="o-s"></div>
       <hr>
       <div class="sub" id="o-r"></div>
-      <p class="fine">Calculado con US$ 9 la hora de un auxiliar, con aportes. Es tu tiempo de hoy, no una promesa de ahorro.</p>
+      <p class="fine" data-i18n="fine">Calculado con US$ 9 la hora de un auxiliar, con aportes. Es tu tiempo de hoy, no una promesa de ahorro.</p>
     </div>
   </div>
 </section>
@@ -380,20 +395,20 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
 <section class="sec soft" id="precio">
   <div class="wrap">
     <div class="head center">
-      <h2>Un precio simple</h2>
-      <p class="lede">Los primeros 5 estudios se quedan con el precio fundador mientras sigan con nosotros.</p>
+      <h2 data-i18n="priceH">Un precio simple</h2>
+      <p class="lede" data-i18n="priceLede">Los primeros 5 estudios se quedan con el precio fundador mientras sigan con nosotros.</p>
     </div>
     <div class="price">
-      <span class="ptag">Precio fundador</span>
-      <div class="amt">US$ 29<span>por mes</span></div>
-      <div class="was">Precio regular US$ 49. Menos de un dólar por día.</div>
+      <span class="ptag" data-i18n="ptag">Precio fundador</span>
+      <div class="amt">US$ 29<span data-i18n="perMonth">por mes</span></div>
+      <div class="was" data-i18n="was">Precio regular US$ 49. Menos de un dólar por día.</div>
       <ul class="inc">
-        <li>Hasta 150 clientes por estudio</li>
-        <li>Avisos automáticos por WhatsApp y email</li>
-        <li>Te dejamos todo configurado</li>
-        <li>Soporte directo por WhatsApp</li>
+        <li data-i18n="inc1">Hasta 150 clientes por estudio</li>
+        <li data-i18n="inc2">Avisos automáticos por WhatsApp y email</li>
+        <li data-i18n="inc3">Te dejamos todo configurado</li>
+        <li data-i18n="inc4">Soporte directo por WhatsApp</li>
       </ul>
-      <p class="guar"><b>Garantía de 30 días.</b> Si en el primer mes no te ahorra tiempo, te devolvemos el dinero. Sin permanencia.</p>
+      <p class="guar" data-i18n="guar"><b>Garantía de 30 días.</b> Si en el primer mes no te ahorra tiempo, te devolvemos el dinero. Sin permanencia.</p>
       <div class="cta" data-cta></div>
     </div>
   </div>
@@ -401,22 +416,22 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
 
 <section class="sec" id="preguntas">
   <div class="wrap">
-    <div class="head center"><h2>Preguntas frecuentes</h2></div>
+    <div class="head center"><h2 data-i18n="faqH">Preguntas frecuentes</h2></div>
     <div class="faq">
-      <details><summary>¿Mis clientes tienen que instalar algo?</summary><p>No. Les llega un mensaje con un enlace, lo abren en el celular y suben una foto o un PDF. Sin usuario ni contraseña.</p></details>
-      <details><summary>¿Qué pasa si un cliente no sube nada?</summary><p>AlDía le vuelve a escribir en las fechas que elijas, por ejemplo el 1, el 5 y el 10 de cada mes, y te marca a quién conviene llamar.</p></details>
-      <details><summary>¿Reemplaza mi sistema contable?</summary><p>No, convive con el que ya usás. AlDía junta los papeles y te dice qué falta; después los descargás ordenados por cliente y por mes.</p></details>
-      <details><summary>¿Los datos de mis clientes están seguros?</summary><p>Cada estudio ve solo su información. Los archivos se transmiten y se guardan cifrados, no se comparten con terceros y se tratan según la Ley 18.331 de protección de datos personales. Si lo necesitás, firmamos un acuerdo de confidencialidad.</p></details>
-      <details><summary>¿Cuándo puedo empezar?</summary><p>Los estudios fundadores arrancan con el cierre de enero de 2027. Reservás tu lugar ahora y empezás a pagar recién cuando lo estás usando.</p></details>
-      <details><summary>¿Y si tengo más de 150 clientes?</summary><p>Escribinos y armamos un plan a medida para tu estudio.</p></details>
+      <details><summary data-i18n="fq1">¿Mis clientes tienen que instalar algo?</summary><p data-i18n="fa1">No. Les llega un mensaje con un enlace, lo abren en el celular y suben una foto o un PDF. Sin usuario ni contraseña.</p></details>
+      <details><summary data-i18n="fq2">¿Qué pasa si un cliente no sube nada?</summary><p data-i18n="fa2">AlDía le vuelve a escribir en las fechas que elijas, por ejemplo el 1, el 5 y el 10 de cada mes, y te marca a quién conviene llamar.</p></details>
+      <details><summary data-i18n="fq3">¿Reemplaza mi sistema contable?</summary><p data-i18n="fa3">No, convive con el que ya usás. AlDía junta los papeles y te dice qué falta; después los descargás ordenados por cliente y por mes.</p></details>
+      <details><summary data-i18n="fq4">¿Los datos de mis clientes están seguros?</summary><p data-i18n="fa4">Cada estudio ve solo su información. Los archivos se transmiten y se guardan cifrados, no se comparten con terceros y se tratan según la Ley 18.331 de protección de datos personales. Si lo necesitás, firmamos un acuerdo de confidencialidad.</p></details>
+      <details><summary data-i18n="fq5">¿Cuándo puedo empezar?</summary><p data-i18n="fa5">Los estudios fundadores arrancan con el cierre de enero de 2027. Reservás tu lugar ahora y empezás a pagar recién cuando lo estás usando.</p></details>
+      <details><summary data-i18n="fq6">¿Y si tengo más de 150 clientes?</summary><p data-i18n="fa6">Escribinos y armamos un plan a medida para tu estudio.</p></details>
     </div>
   </div>
 </section>
 
 <section class="sec final" id="reservar">
   <div class="wrap center" style="max-width:720px">
-    <h2>Empezá el año sin perseguir papeles</h2>
-    <p class="lede">Quedan lugares para estudios fundadores. Reservar no te obliga a pagar hasta que lo estés usando.</p>
+    <h2 data-i18n="finalH">Empezá el año sin perseguir papeles</h2>
+    <p class="lede" data-i18n="finalLede">Quedan lugares para estudios fundadores. Reservar no te obliga a pagar hasta que lo estés usando.</p>
     <div class="cta" data-cta></div>
   </div>
 </section>
@@ -425,73 +440,203 @@ textarea{width:100%;min-height:180px;font:16px/1.45 "Instrument Sans",system-ui,
 <footer>
   <div class="wrap">
     <a class="logo" href="#" style="font-size:20px">Al<b>Día</b></a>
-    <span>Hecho en Uruguay</span>
+    <span data-i18n="madeIn">Hecho en Uruguay</span>
   </div>
 </footer>
 
 <dialog id="dlg">
   <form class="dlg" id="dlgform">
-    <h3 id="dlg-t">Pedir papeles</h3>
-    <div class="wa"><label for="msg">Mensaje de WhatsApp, lo podés editar</label><textarea id="msg"></textarea></div>
+    <h3 id="dlg-t" data-i18n="askH">Pedir papeles</h3>
+    <div class="wa"><label for="msg" data-i18n="msgLabel">Mensaje de WhatsApp, lo podés editar</label><textarea id="msg"></textarea></div>
     <div class="drow">
-      <button type="button" class="btn sm" id="copy">Copiar</button>
-      <button type="button" class="btn sm" id="cancel">Cancelar</button>
-      <button type="submit" class="btn sm red">Marcar como enviado</button>
+      <button type="button" class="btn sm" id="copy" data-i18n="copy">Copiar</button>
+      <button type="button" class="btn sm" id="cancel" data-i18n="cancel">Cancelar</button>
+      <button type="submit" class="btn sm red" data-i18n="markSent">Marcar como enviado</button>
     </div>
   </form>
 </dialog>
-<div class="toast" id="toast" role="status"><span id="toast-t"></span><button id="toast-b" type="button" hidden>Ver panel</button></div>
+<div class="toast" id="toast" role="status"><span id="toast-t"></span><button id="toast-b" type="button" hidden data-i18n="seePanel">Ver panel</button></div>
 
 <script>
 {
 const CONTACT={whatsapp:"59895677253",email:"manuelcitosec@gmail.com"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* --- idioma: el HTML trae el español; T.en traduce las claves data-i18n y T.<lang> los textos que arma el JS --- */
+const T={
+es:{
+  docs:{fc:"Facturas de compras",fv:"Facturas de ventas",con:"Contratos firmados",alq:"Recibos de alquiler",ext:"Extracto bancario",rv:"Resumen de ventas",rsf:"Recibos de sueldo firmados",fe:"Facturas emitidas",gd:"Gastos deducibles",cc:"Cierre de caja",rs:"Recibos de sueldo",gas:"Gasoil y peajes"},
+  reg:{iva:"IVA general",lite:"Literal E",prof:"Profesional"},
+  dl:[{wd:"lun",t:"IVA mínimo",s:"Período noviembre"},{wd:"mar",t:"Impuesto al Patrimonio",s:"Tercer anticipo 2026"},{wd:"mié",t:"IRPF / IASS",s:"5ª cuota del saldo 2025"}],
+  drName:"Dra. Silvia Méndez",
+  last:{sent:d=>`Avisado el ${d} dic`,done:d=>`Completo el ${d} dic`,sentToday:"Avisado hoy",doneToday:"Completo hoy"},
+  sum:(d,n)=>`Cierre de noviembre: ${d} de ${n} completos`,
+  next:(t,wd,day)=>`Próximo vencimiento: <strong>${t}, ${wd} ${day} dic</strong>`,
+  and:" y ",clients:n=>`${n} clientes`,
+  late:n=>n===1?"1 sin papeles":`${n} sin papeles`,allDocs:"Papeles completos",
+  missOf:(k,n)=>`Faltan ${k} de ${n}`,allIn:"Todo recibido",ask:"Pedir",complete:"Completo",
+  hi:w=>`Hola ${w}, estos son los papeles de noviembre que te pide tu contador.`,
+  got:"Recibido",pending:"Pendiente",upAria:d=>`Subir foto de ${d}`,up:"Subir foto",uploading:"Subiendo…",
+  left:k=>k===1?"Te falta 1 documento. Una foto alcanza.":`Te faltan ${k} documentos. Una foto alcanza.`,
+  done:"¡Listo! Tu contador ya tiene todo. Gracias.",
+  askT:n=>"Pedir papeles a "+n,
+  msg:(w,f,id)=>`Hola ${w}, ¿cómo andás? Para cerrar noviembre nos falta:\n${f}\n\nPodés subirlo acá, una foto alcanza: aldia.uy/s/${id}x7\n\nGracias, Estudio Contable Demo`,
+  logged:n=>"Aviso registrado para "+n,copied:"Mensaje copiado",selectCopy:"Seleccioná el texto y copialo",
+  arrivedNarrow:"Le llegó al estudio. Mirá tu panel",arrived:"Le llegó al estudio: mirá el panel",reset:"Demo reiniciada",
+  waText:"Hola, quiero reservar un lugar de estudio fundador en AlDía.",waBtn:"Reservar por WhatsApp",mailBtn:"Escribir por email",mailSubj:"Reserva AlDía",
+  phone:w=>`WhatsApp 0${w.slice(3,5)} ${w.slice(5,8)} ${w.slice(8)}`,noContact:"Para reservar, respondé el mensaje por el que te llegó este enlace.",
+  num:"es-UY",lessThan1:"menos de 1",hours:"horas",hour:"hora",
+  days:d=>`Son unas ${d} jornadas de trabajo, todos los meses, solo pidiendo papeles.`,
+  oneDay:"Más de una jornada de trabajo entera, todos los meses, solo pidiendo papeles.",little:"Es poco tiempo, pero se repite todos los meses.",
+  pays:b=>`Para que AlDía se pague, alcanza con que te devuelva <b>${b} de esas horas</b> por mes.`,
+  small:"Con tan pocos clientes quizás todavía no lo necesites. AlDía rinde más a medida que tu estudio crece."
+},
+en:{
+  title:"AlDía · Your clients send their paperwork on time",
+  metaDesc:"For accounting firms in Uruguay: AlDía asks your clients for their documents over WhatsApp, they upload them from their phone, and you see who's still missing.",
+  ogDesc:"Stop chasing paperwork over WhatsApp. Automatic reminders, uploads from the phone and a dashboard that shows who's missing. Try the demo.",
+  ogLocale:"en_US",
+  navLabel:"Sections",navHow:"How it works",navPrice:"Pricing",navFaq:"FAQ",navReserve:"Reserve a spot",
+  kick:"Start 2027 on the right foot",
+  h1:"Your clients send their paperwork on time.",
+  heroLede:"AlDía asks for it over WhatsApp, clients upload it from their phone, and a dashboard shows you who's still missing. Built for accounting firms in Uruguay.",
+  tryDemo:"Try the demo",seePrice:"See pricing",
+  trust1:"Nothing to install",trust2:"Branded with your firm's name",trust3:"No long-term contract",
+  firm:"Demo Accounting Firm",now:"now",
+  ntf:"Hi Marta, to close out the year we still need your sales summary. A photo is fine: <u>aldia.uy/s/1x7</u>",
+  boardT:"December close",boardS:"3 of 5 complete",complete:"Complete",miss2:"2 missing",
+  howH:"Three steps, and month-end stops being a chase",
+  s1h:"Choose what to request from each client",s1p:"Invoices, receipts, bank statements. You define it once and we set it up for you.",
+  s2h:"AlDía sends the reminders for you",s2p:"Every month it messages your clients on WhatsApp, then follows up only with the ones who haven't uploaded anything.",
+  s3h:"See who's missing at a glance",s3p:"A dashboard of what's in and what isn't, matched against tax (DGI) and social security (BPS) deadlines.",
+  demoH:"Try it yourself",
+  demoLede:"Put yourself in your client's shoes: tap <b>Upload photo</b> on the phone and watch it reach the firm. It's a simulation with sample data.",
+  tabsLabel:"Demo view",tabPanel:"Your dashboard",tabPhone:"What your client sees",winTitle:"Firm dashboard",
+  vencH:"December deadlines",
+  vnote:"Only the ones that apply to your clients. BPS deadlines are included too. Dates from the <a href=\"https://www.impo.com.uy/bases/resoluciones-dgi/2284-2025\">2026 DGI calendar</a>.",
+  sample:"Sample data",reset:"Reset demo",viewAs:"View as",phoneLabel:"Your client's view on their phone",via:"via AlDía",
+  hint:"Simulation: you don't have to pick a file.",
+  featH:"Everything it does for you",featLede:"Every feature takes a repetitive task off your plate.",
+  f1h:"Automatic reminders",f1p:"Over WhatsApp and email, on the day of the month you choose. No more remembering to ask.",
+  f2h:"Follows up only with who's missing",f2p:"Automatic second and third reminders. It never messages a client who already sent everything.",
+  f3h:"Your firm's name on it",f3p:"Clients see your brand on every message and on the page where they upload their documents.",
+  f4h:"DGI and BPS deadlines",f4p:"Matched to your clients, so you know which late document puts which deadline at risk.",
+  f5h:"Organized by client and month",f5p:"Download the files ready to work with, no digging through chat attachments.",
+  f6h:"A history of every request",f6p:"When it was requested, how many times, and what each client sent. No more “I never got it.”",
+  roiH:"How much time do you spend chasing paperwork?",roiLede:"Two quick questions about your firm.",
+  q1:"How many clients do you request documents from each month?",o1:"Up to 20",o2:"20 to 50",o3:"50 to 100",o4:"Over 100",
+  q2:"How long does it take to get each client's documents?",m1:"Under 10 min",m2:"10 to 30 min",m3:"Over 30 min",
+  qhelp:"Counting messages, calls, reminders and hunting for lost attachments.",
+  resL:"Every month, that takes you",
+  fine:"Based on US$ 9 an hour for an assistant, payroll taxes included. This is the time you spend today, not a promise of savings.",
+  priceH:"Simple pricing",priceLede:"The first 5 firms keep the founding price for as long as they stay with us.",
+  ptag:"Founding price",perMonth:"per month",was:"Regular price US$ 49. Less than a dollar a day.",
+  inc1:"Up to 150 clients per firm",inc2:"Automatic reminders over WhatsApp and email",inc3:"We set everything up for you",inc4:"Direct support on WhatsApp",
+  guar:"<b>30-day guarantee.</b> If it doesn't save you time in the first month, we'll give you your money back. No long-term contract.",
+  faqH:"FAQ",
+  fq1:"Do my clients have to install anything?",fa1:"No. They get a message with a link, open it on their phone and upload a photo or a PDF. No username or password.",
+  fq2:"What if a client doesn't upload anything?",fa2:"AlDía messages them again on the dates you choose, say the 1st, 5th and 10th of each month, and flags who's worth a phone call.",
+  fq3:"Does it replace my accounting software?",fa3:"No, it works alongside what you already use. AlDía collects the documents and tells you what's missing; then you download them organized by client and month.",
+  fq4:"Is my clients' data safe?",fa4:"Each firm only sees its own information. Files are encrypted in transit and at rest, never shared with third parties, and handled under Uruguay's data protection law (Law 18.331). If you need one, we'll sign an NDA.",
+  fq5:"When can I start?",fa5:"Founding firms start with the January 2027 close. Reserve your spot now and only start paying once you're using it.",
+  fq6:"What if I have more than 150 clients?",fa6:"Get in touch and we'll put together a custom plan for your firm.",
+  finalH:"Start the year without chasing paperwork",finalLede:"Founding spots are still open. Reserving doesn't commit you to pay until you're using it.",
+  madeIn:"Made in Uruguay",askH:"Request documents",msgLabel:"WhatsApp message (you can edit it)",copy:"Copy",cancel:"Cancel",markSent:"Mark as sent",seePanel:"See dashboard",
+
+  docs:{fc:"Purchase invoices",fv:"Sales invoices",con:"Signed contracts",alq:"Rent receipts",ext:"Bank statement",rv:"Sales summary",rsf:"Signed payslips",fe:"Invoices issued",gd:"Deductible expenses",cc:"Daily cash report",rs:"Payslips",gas:"Diesel and tolls"},
+  reg:{iva:"Standard VAT",lite:"Small business (Literal E)",prof:"Professional"},
+  dl:[{wd:"Mon",t:"Minimum VAT",s:"November period"},{wd:"Tue",t:"Wealth tax",s:"Third 2026 advance"},{wd:"Wed",t:"IRPF / IASS income tax",s:"5th installment of the 2025 balance"}],
+  drName:"Dr. Silvia Méndez",
+  last:{sent:d=>`Reminded Dec ${d}`,done:d=>`Complete Dec ${d}`,sentToday:"Reminded today",doneToday:"Complete today"},
+  sum:(d,n)=>`November close: ${d} of ${n} complete`,
+  next:(t,wd,day)=>`Next deadline: <strong>${t}, ${wd} Dec ${day}</strong>`,
+  and:" and ",clients:n=>`${n} clients`,
+  late:n=>n===1?"1 client missing documents":`${n} clients missing documents`,allDocs:"All documents in",
+  missOf:(k,n)=>`${k} of ${n} missing`,allIn:"All received",ask:"Request",complete:"Complete",
+  hi:w=>`Hi ${w}, here are the November documents your accountant needs.`,
+  got:"Received",pending:"Pending",upAria:d=>`Upload a photo of ${d}`,up:"Upload photo",uploading:"Uploading…",
+  left:k=>k===1?"1 document to go. A photo is fine.":`${k} documents to go. A photo is fine.`,
+  done:"All done! Your accountant has everything. Thanks.",
+  askT:n=>"Request documents from "+n,
+  msg:(w,f,id)=>`Hi ${w}, hope you're well! To close November we still need:\n${f}\n\nYou can upload it here, a photo is fine: aldia.uy/s/${id}x7\n\nThanks, Demo Accounting Firm`,
+  logged:n=>"Reminder logged for "+n,copied:"Message copied",selectCopy:"Select the text and copy it",
+  arrivedNarrow:"The firm got it. Check your dashboard",arrived:"The firm got it: check the dashboard",reset:"Demo reset",
+  waText:"Hi, I'd like to reserve a founding firm spot on AlDía.",waBtn:"Reserve on WhatsApp",mailBtn:"Send an email",mailSubj:"AlDía reservation",
+  phone:w=>`WhatsApp +${w.slice(0,3)} ${w.slice(3,5)} ${w.slice(5,8)} ${w.slice(8)}`,noContact:"To reserve, reply to the message that brought you this link.",
+  num:"en-US",lessThan1:"under 1",hours:"hours",hour:"hour",
+  days:d=>`That's about ${d} working days, every month, just chasing paperwork.`,
+  oneDay:"More than a full working day, every month, just chasing paperwork.",little:"It's not much time, but it comes back every month.",
+  pays:b=>`For AlDía to pay for itself, it only has to give you back <b>${b} of those hours</b> a month.`,
+  small:"With this few clients you may not need it yet. AlDía pays off more as your firm grows."
+}};
+let lang=window.LANG==="en"?"en":"es";
+const t=(k,...a)=>{const v=T[lang][k];return typeof v==="function"?v(...a):v};
+const orig=new Map();
+function applyStatic(){
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    if(!orig.has(el)) orig.set(el,el.innerHTML);
+    const v=lang==="es"?undefined:T[lang][el.dataset.i18n];
+    el.innerHTML=v===undefined?orig.get(el):v;
+  });
+  document.querySelectorAll("[data-i18n-attr]").forEach(el=>{
+    el.dataset.i18nAttr.split(";").forEach(p=>{
+      const [a,k]=p.split(":"), id=a+"\u0000";
+      if(!orig.has(el)) orig.set(el,{});
+      const o=orig.get(el); if(!(id in o)) o[id]=el.getAttribute(a);
+      const v=lang==="es"?undefined:T[lang][k];
+      el.setAttribute(a,v===undefined?o[id]:v);
+    });
+  });
+  document.documentElement.lang=lang;
+  document.querySelectorAll(".lang [data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+}
+
 const SEED=[
-  {id:1,n:"Inmobiliaria Costa Azul SAS",r:"IVA general",who:"Lucía",docs:[["Facturas de compras",1],["Facturas de ventas",1],["Contratos firmados",0],["Recibos de alquiler",0],["Extracto bancario",0]],last:"Avisado el 1 dic"},
-  {id:2,n:"Panadería La Espiga",r:"Literal E",who:"Marta",docs:[["Facturas de compras",1],["Resumen de ventas",0],["Recibos de sueldo firmados",0]],last:"Avisado el 1 dic"},
-  {id:3,n:"Dra. Silvia Méndez",r:"Profesional",who:"Silvia",docs:[["Facturas emitidas",0],["Gastos deducibles",0]],last:"Avisado el 1 dic"},
-  {id:4,n:"Café del Puerto SAS",r:"IVA general",who:"Valentina",docs:[["Facturas de compras",1],["Cierre de caja",0],["Recibos de sueldo",1],["Extracto bancario",0]],last:"Avisado el 1 dic"},
-  {id:5,n:"Transporte Rocha SAS",r:"IVA general",who:"Andrés",docs:[["Facturas de compras",1],["Facturas de ventas",1],["Gasoil y peajes",1],["Recibos de sueldo",1]],last:"Completo el 2 dic"}
+  {id:1,n:"Inmobiliaria Costa Azul SAS",r:"iva",who:"Lucía",docs:[["fc",1],["fv",1],["con",0],["alq",0],["ext",0]],last:["sent",1]},
+  {id:2,n:"Panadería La Espiga",r:"lite",who:"Marta",docs:[["fc",1],["rv",0],["rsf",0]],last:["sent",1]},
+  {id:3,n:"drName",r:"prof",who:"Silvia",docs:[["fe",0],["gd",0]],last:["sent",1]},
+  {id:4,n:"Café del Puerto SAS",r:"iva",who:"Valentina",docs:[["fc",1],["cc",0],["rs",1],["ext",0]],last:["sent",1]},
+  {id:5,n:"Transporte Rocha SAS",r:"iva",who:"Andrés",docs:[["fc",1],["fv",1],["gas",1],["rs",1]],last:["done",2]}
 ];
-const DL=[
-  {day:21,wd:"lun",t:"IVA mínimo",s:"Período noviembre",who:["lite"]},
-  {day:22,wd:"mar",t:"Impuesto al Patrimonio",s:"Tercer anticipo 2026",who:["sas"]},
-  {day:30,wd:"mié",t:"IRPF / IASS",s:"5ª cuota del saldo 2025",who:["prof"]}
-];
+const DL=[{day:21,who:["lite"]},{day:22,who:["sas"]},{day:30,who:["prof"]}];
 const TAGS={1:["sas"],2:["lite"],3:["prof"],4:["sas"],5:["sas"]};
 const TODAY=4;
 const clone=o=>JSON.parse(JSON.stringify(o));
 let st={clients:clone(SEED),pick:2,flash:0};
 const miss=c=>c.docs.filter(d=>!d[1]).length;
 const narrow=()=>window.matchMedia("(max-width:860px)").matches;
+const nm=c=>c.n==="drName"?t("drName"):c.n;
+const doc=d=>T[lang].docs[d[0]];
+const lastTxt=c=>{const v=T[lang].last[c.last[0]];return typeof v==="function"?v(c.last[1]):v};
+const dlTxt=i=>T[lang].dl[i];
 
 function panel(){
-  const cs=st.clients, done=cs.filter(c=>!miss(c)).length, pend=cs.length-done;
-  $("sum").textContent=`Cierre de noviembre: ${done} de ${cs.length} completos`;
-  const nx=DL.find(d=>d.day>=TODAY);
-  $("next").innerHTML=nx?`Próximo vencimiento: <strong>${esc(nx.t)}, ${nx.wd} ${nx.day} dic</strong>`:"";
-  $("dl").innerHTML=DL.map(d=>{
-    const af=cs.filter(c=>TAGS[c.id].some(t=>d.who.includes(t))), late=af.filter(c=>miss(c)>0).length;
-    const names=af.length<=2?af.map(c=>c.n).join(" y "):`${af.length} clientes`;
-    return `<li class="${d===nx?"soon":""}"><div class="d">${d.day}<small>${d.wd}</small></div><div><div class="t">${esc(d.t)}</div><div class="s">${esc(d.s)} · ${esc(names)}</div><span class="vtag${late?"":" ok"}">${late?(late===1?"1 sin papeles":`${late} sin papeles`):"Papeles completos"}</span></div></li>`;
+  const cs=st.clients, done=cs.filter(c=>!miss(c)).length;
+  $("sum").textContent=t("sum",done,cs.length);
+  const ni=DL.findIndex(d=>d.day>=TODAY), nx=DL[ni];
+  $("next").innerHTML=nx?t("next",esc(dlTxt(ni).t),dlTxt(ni).wd,nx.day):"";
+  $("dl").innerHTML=DL.map((d,i)=>{
+    const x=dlTxt(i), af=cs.filter(c=>TAGS[c.id].some(t=>d.who.includes(t))), late=af.filter(c=>miss(c)>0).length;
+    const names=af.length<=2?af.map(nm).join(t("and")):t("clients",af.length);
+    return `<li class="${d===nx?"soon":""}"><div class="d">${d.day}<small>${x.wd}</small></div><div><div class="t">${esc(x.t)}</div><div class="s">${esc(x.s)} · ${esc(names)}</div><span class="vtag${late?"":" ok"}">${late?t("late",late):t("allDocs")}</span></div></li>`;
   }).join("");
   const list=cs.slice().sort((a,b)=>miss(b)-miss(a));
   $("rows").innerHTML=list.map(c=>{
     const k=miss(c);
-    return `<div class="row${st.flash===c.id?" flash":""}"><div><div class="n">${esc(c.n)}</div><div class="r">${esc(c.r)} · ${esc(c.last)}</div></div>
-    <div class="mcol"><div class="m">${c.docs.map(d=>`<i class="${d[1]?"ok":""}"></i>`).join("")}</div><div class="c${k?" miss":""}">${k?`Faltan ${k} de ${c.docs.length}`:"Todo recibido"}</div></div>
-    <div class="act">${k?`<button class="btn sm red" data-ask="${c.id}">Pedir</button>`:`<span class="ok">Completo</span>`}</div></div>`;
+    return `<div class="row${st.flash===c.id?" flash":""}"><div><div class="n">${esc(nm(c))}</div><div class="r">${esc(T[lang].reg[c.r])} · ${esc(lastTxt(c))}</div></div>
+    <div class="mcol"><div class="m">${c.docs.map(d=>`<i class="${d[1]?"ok":""}"></i>`).join("")}</div><div class="c${k?" miss":""}">${k?t("missOf",k,c.docs.length):t("allIn")}</div></div>
+    <div class="act">${k?`<button class="btn sm red" data-ask="${c.id}">${t("ask")}</button>`:`<span class="ok">${t("complete")}</span>`}</div></div>`;
   }).join("");
   st.flash=0;
 }
 function phone(){
   const c=st.clients.find(x=>x.id===st.pick)||st.clients[0];
-  $("pick").innerHTML=st.clients.map(x=>`<option value="${x.id}"${x.id===c.id?" selected":""}>${esc(x.n)}</option>`).join("");
-  $("ph-hi").textContent=`Hola ${c.who}, estos son los papeles de noviembre que te pide tu contador.`;
+  $("pick").innerHTML=st.clients.map(x=>`<option value="${x.id}"${x.id===c.id?" selected":""}>${esc(nm(x))}</option>`).join("");
+  $("ph-hi").textContent=t("hi",c.who);
   const k=miss(c);
-  $("ph-body").innerHTML=c.docs.map((d,i)=>`<div class="doc${d[1]?" done":""}"><span class="ck">${d[1]?"✓":""}</span><div class="x">${esc(d[0])}<small>${d[1]?"Recibido":"Pendiente"}</small></div>${d[1]?"":`<button type="button" class="up" data-up="${i}" aria-label="Subir foto de ${esc(d[0])}">Subir foto</button>`}</div>`).join("")
-    +`<div class="ph-msg">${k?(k===1?"Te falta 1 documento. Una foto alcanza.":`Te faltan ${k} documentos. Una foto alcanza.`):"¡Listo! Tu contador ya tiene todo. Gracias."}</div>`;
+  $("ph-body").innerHTML=c.docs.map((d,i)=>`<div class="doc${d[1]?" done":""}"><span class="ck">${d[1]?"✓":""}</span><div class="x">${esc(doc(d))}<small>${d[1]?t("got"):t("pending")}</small></div>${d[1]?"":`<button type="button" class="up" data-up="${i}" aria-label="${esc(t("upAria",doc(d)))}">${t("up")}</button>`}</div>`).join("")
+    +`<div class="ph-msg">${k?t("left",k):t("done")}</div>`;
 }
 function render(){panel();phone()}
 
@@ -517,48 +662,48 @@ let asking=null;
 $("rows").addEventListener("click",e=>{
   const b=e.target.closest("[data-ask]"); if(!b) return;
   const c=st.clients.find(x=>x.id===Number(b.dataset.ask)); asking=c;
-  const falt=c.docs.filter(d=>!d[1]).map(d=>"• "+d[0]).join("\n");
-  $("dlg-t").textContent="Pedir papeles a "+c.n;
-  $("msg").value=`Hola ${c.who}, ¿cómo andás? Para cerrar noviembre nos falta:\n${falt}\n\nPodés subirlo acá, una foto alcanza: aldia.uy/s/${c.id}x7\n\nGracias, Estudio Contable Demo`;
+  const falt=c.docs.filter(d=>!d[1]).map(d=>"• "+doc(d)).join("\n");
+  $("dlg-t").textContent=t("askT",nm(c));
+  $("msg").value=t("msg",c.who,falt,c.id);
   openDlg();
 });
-$("dlgform").addEventListener("submit",e=>{e.preventDefault();if(asking){asking.last="Avisado hoy";panel();toast("Aviso registrado para "+asking.n)}closeDlg()});
+$("dlgform").addEventListener("submit",e=>{e.preventDefault();if(asking){asking.last=["sentToday"];panel();toast(t("logged",nm(asking)))}closeDlg()});
 $("cancel").addEventListener("click",closeDlg);
-$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("msg").value);toast("Mensaje copiado")}catch(_){$("msg").select();toast("Seleccioná el texto y copialo")}});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("msg").value);toast(t("copied"))}catch(_){$("msg").select();toast(t("selectCopy"))}});
 $("pick").addEventListener("change",e=>{st.pick=Number(e.target.value);phone()});
 $("ph-body").addEventListener("click",e=>{
   const btn=e.target.closest("[data-up]"); if(!btn||btn.disabled) return;
-  btn.disabled=true; btn.classList.add("busy"); btn.textContent="Subiendo…";
+  btn.disabled=true; btn.classList.add("busy"); btn.textContent=t("uploading");
   setTimeout(()=>received(Number(btn.dataset.up)),reduce?0:750);
 });
 const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function received(i){
   const c=st.clients.find(x=>x.id===st.pick); c.docs[i][1]=1;
-  if(!miss(c)) c.last="Completo hoy";
+  if(!miss(c)) c.last=["doneToday"];
   st.flash=c.id; render();
-  toast(narrow()?"Le llegó al estudio. Mirá tu panel":"Le llegó al estudio: mirá el panel",narrow());
+  toast(narrow()?t("arrivedNarrow"):t("arrived"),narrow());
 }
-$("reset").addEventListener("click",()=>{st={clients:clone(SEED),pick:2,flash:0};render();toast("Demo reiniciada")});
+$("reset").addEventListener("click",()=>{st={clients:clone(SEED),pick:2,flash:0};render();toast(t("reset"))});
 
 const ctaHTML=()=>{
   const w=CONTACT.whatsapp.replace(/\D/g,""), m=CONTACT.email.trim(), out=[];
-  const txt=encodeURIComponent("Hola, quiero reservar un lugar de estudio fundador en AlDía.");
-  if(w) out.push(`<a class="btn red" href="https://wa.me/${w}?text=${txt}">Reservar por WhatsApp</a>`);
-  if(m) out.push(`<a class="btn" href="mailto:${encodeURIComponent(m)}?subject=${encodeURIComponent("Reserva AlDía")}">Escribir por email</a>`);
-  const info=[w?`WhatsApp 0${esc(w.slice(3,5))} ${esc(w.slice(5,8))} ${esc(w.slice(8))}`:"",m?esc(m):""].filter(Boolean).join(" · ");
-  out.push(info?`<span class="alt">${info}</span>`:`<span class="alt">Para reservar, respondé el mensaje por el que te llegó este enlace.</span>`);
+  const txt=encodeURIComponent(t("waText"));
+  if(w) out.push(`<a class="btn red" href="https://wa.me/${w}?text=${txt}">${t("waBtn")}</a>`);
+  if(m) out.push(`<a class="btn" href="mailto:${encodeURIComponent(m)}?subject=${encodeURIComponent(t("mailSubj"))}">${t("mailBtn")}</a>`);
+  const info=[w?esc(t("phone",w)):"",m?esc(m):""].filter(Boolean).join(" · ");
+  out.push(info?`<span class="alt">${info}</span>`:`<span class="alt">${t("noContact")}</span>`);
   return out.join("");
 };
-document.querySelectorAll("[data-cta]").forEach(el=>el.innerHTML=ctaHTML());
+const cta=()=>document.querySelectorAll("[data-cta]").forEach(el=>el.innerHTML=ctaHTML());
 
 const PRICE=29, HOUR=9;
 const q={n:35,m:20};
 function roi(){
   const h=q.n*q.m/60, days=h/8, be=Math.ceil(PRICE/HOUR);
-  const f=v=>v.toLocaleString("es-UY",{maximumFractionDigits:0});
-  $("o-h").textContent=(h<1?"menos de 1":"≈ "+f(h))+(h>=1.5||h<1?" horas":" hora");
-  $("o-s").textContent=days>=1.5?`Son unas ${f(days)} jornadas de trabajo, todos los meses, solo pidiendo papeles.`:days>=1?"Más de una jornada de trabajo entera, todos los meses, solo pidiendo papeles.":"Es poco tiempo, pero se repite todos los meses.";
-  $("o-r").innerHTML=h>=be*2?`Para que AlDía se pague, alcanza con que te devuelva <b>${be} de esas horas</b> por mes.`:`Con tan pocos clientes quizás todavía no lo necesites. AlDía rinde más a medida que tu estudio crece.`;
+  const f=v=>v.toLocaleString(t("num"),{maximumFractionDigits:0});
+  $("o-h").textContent=(h<1?t("lessThan1"):"≈ "+f(h))+" "+(h>=1.5||h<1?t("hours"):t("hour"));
+  $("o-s").textContent=days>=1.5?t("days",f(days)):days>=1?t("oneDay"):t("little");
+  $("o-r").innerHTML=h>=be*2?t("pays",be):t("small");
 }
 document.querySelectorAll(".opts").forEach(g=>g.addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
@@ -566,7 +711,17 @@ document.querySelectorAll(".opts").forEach(g=>g.addEventListener("click",e=>{
   q[g.dataset.q]=Number(b.dataset.v); roi();
 }));
 
-render(); roi();
+function setLang(l,save){
+  if(l===lang) return;
+  lang=l;
+  if(save){try{localStorage.setItem("aldia-lang",l)}catch(_){}
+    const u=new URL(location.href); if(u.searchParams.has("lang")){u.searchParams.set("lang",l);history.replaceState(null,"",u)}}
+  applyStatic(); render(); roi(); cta();
+}
+document.querySelectorAll(".lang [data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang,true)));
+
+applyStatic(); render(); roi(); cta();
+document.documentElement.classList.remove("i18n-wait");
 }
 </script>
 </body>
